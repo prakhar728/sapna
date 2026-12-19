@@ -6,3 +6,11 @@ export const LINKS = {
   // Replace with BrisaVoice's own landing page once it is deployed.
   brisa: "https://github.com/prakhar728/sapna/tree/Brisa-Voice",
 };
+
+export const NAV = [
+  ["Problem", "#problem"],
+  ["Products", "#products"],
+  ["How it works", "#how"],
+  ["Tested", "#tested"],
+  ["Team", "#team"],
+] as const;

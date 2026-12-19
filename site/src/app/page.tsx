@@ -7,19 +7,19 @@ export default function Page() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-[1320px] px-5 sm:px-10">
+      <main>
         <Hero />
+        <Marquee />
+        <div className="wrap">
+          <Problem />
+          <Vinay />
+          <Products />
+          <Together />
+          <Tested />
+          <Team />
+        </div>
       </main>
-      <Marquee />
-      <main className="mx-auto max-w-[1320px] px-5 sm:px-10">
-        <Problem />
-        <Vinay />
-        <Products />
-        <Together />
-        <Tested />
-        <Team />
-        <Footer />
-      </main>
+      <div className="wrap"><Footer /></div>
     </>
   );
 }

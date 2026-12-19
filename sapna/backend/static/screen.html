@@ -7,23 +7,35 @@
 <script>{ const t = new URLSearchParams(location.search).get("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; }</script>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f8f5,#10100f);--ink:light-dark(#191915,#fbfaf5);--muted:light-dark(#605f56,#c0bfb6);--tile:light-dark(white,#1c1c1a);--line:light-dark(#e5e4dd,#353532);--gold:light-dark(#f2e3a8,#3a3218);--edge:#c9a93a;--gap:1.4vw}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff,#0e1117);
+  --ink: light-dark(#111,#fafbff);
+  --muted: light-dark(#535862,#b0b8c4);
+  --tile: light-dark(#f7f8fb,#171c24);
+  --line: light-dark(#e0e4eb,#303744);
+  --blue: light-dark(#0073ff,#68aaff);
+  --blue-text: light-dark(#005cc9,#87bcff);
+  --wash: light-dark(#e6f1ff,#1d3352);
+  --gap: 1.4vw;
+}
 :root[data-theme="dark"]{color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:var(--gap);padding:1.7vw 2.4vw 2vw;background:var(--bg);color:var(--ink);font:1.28vw/1.4 Geist,"Noto Sans Devanagari",system-ui,sans-serif;overflow-wrap:anywhere}
 header,h1,h2,.pill,.line,.pay,.ev>div,.right{display:flex;align-items:center;gap:.8vw;margin:0}
 h1{font-size:2.3vw;letter-spacing:-.05em}
-h1 svg{width:2.4vw;stroke:var(--edge);stroke-width:2.8;stroke-linecap:round}
+h1 svg{width:2.4vw;stroke:var(--blue);stroke-width:2.8;stroke-linecap:round}
 .right,h2 span,time{margin-left:auto}
 .sub{padding-left:1.2vw;margin-left:.5vw;border-left:1px solid var(--line)}
 .sub,.k,time,h2 span,small,.line,.p,s,.empty{color:var(--muted)}
 .pill{font-size:1.17vw;font-weight:500;padding:.53vw 1vw;border:1px solid var(--line);border-radius:4vw;background:var(--tile)}
 #mode:empty{display:none}
 #mode.on,.tag.blocked,.cut{background:var(--ink);color:var(--bg)}
-#callpill.on,.tag.order,.order,.user .msg,.qty,#f-pay{background:var(--gold)}
+#callpill.on,.tag.order,.order,.user .msg,.qty,#f-pay{background:var(--wash)}
 .dot{width:.68vw;height:.68vw;background:var(--muted);border-radius:50%}
-.on .dot{background:var(--edge);animation:pulse 1.5s ease-in-out infinite}
+#callpill.on,.tag.order,.qty,#s-pay,.pay span{color:var(--blue-text)}
+.on .dot{background:var(--blue);animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 .stats,.cols{display:grid;gap:var(--gap);grid-template-columns:repeat(4,1fr)}
 .stats,article{background:var(--tile);border-radius:1.7vw;border:1px solid var(--line);overflow:hidden}
@@ -45,8 +57,8 @@ h2 span{font-size:1.1vw;font-weight:500;letter-spacing:0}
 .empty svg{width:4vw;stroke:currentColor;stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #orb{width:14vw;display:grid;place-items:center}
 #orb>*{grid-area:1/1}
-#orb svg{width:100%;stroke:var(--edge);stroke-width:1.1;stroke-opacity:.5}
-#orb b{display:grid;place-items:center;width:47%;aspect-ratio:1;background:var(--gold);border-radius:50%;font:600 3.6vw/1 "Noto Sans Devanagari",sans-serif;padding-top:7%;color:var(--ink)}
+#orb svg{width:100%;stroke:var(--blue);stroke-width:1.1;stroke-opacity:.8}
+#orb b{display:grid;place-items:center;width:47%;aspect-ratio:1;background:var(--wash);border-radius:50%;font:600 3.6vw/1 "Noto Sans Devanagari",sans-serif;padding-top:7%;color:var(--blue-text)}
 .m{max-width:94%;width:fit-content;margin-bottom:1.1vw}
 .user{margin-left:auto}
 .user small{text-align:right}
@@ -62,7 +74,7 @@ small{display:block;font-size:1.08vw;font-weight:600;margin:0 .3vw .4vw}
 .r{text-align:right}
 .r,.line,.pay{font-variant-numeric:tabular-nums}
 .flash{animation:flash 280ms ease}
-@keyframes flash{0%,50%{background:var(--gold)}}
+@keyframes flash{0%,50%{background:var(--wash)}}
 #bill:not(:empty),#order:not(:empty){padding:1vw var(--gap);max-height:32%;overflow:auto;border-top:1px solid var(--line)}
 .line,.pay{justify-content:space-between}
 .pay{font-size:1.8vw;font-weight:600;margin-top:.4vw}
