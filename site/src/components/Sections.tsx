@@ -140,7 +140,7 @@ export function Team() {
   const people = [
     { i: "P", name: "Prakhar Ojha", role: "Built Sapna", gh: "prakhar728" },
     { i: "R", name: "Ripunjay Kashyap", role: "Built BrisaVoice", gh: "ripunjay-kashyap" },
-    { i: "V", name: "Vinay Kumar Reddy", role: "Former delivery partner", gh: "" },
+    { i: "V", name: "Vinay Kumar Reddy", role: "Former delivery partner", gh: "Vinaykumarreddy467" },
   ];
   return (
     <section className="block-space" id="team">
