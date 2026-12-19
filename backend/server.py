@@ -72,6 +72,14 @@ def spoken_name(name: str) -> str:
 
 
 # ---------------------------------------------------------------- Swiggy MCP
+class SwiggyDown(Exception):
+    """Swiggy is offline, rate limited, or our own request budget is spent: tools answer at once instead of hanging."""
+
+
+SWIGGY_PER_MIN = int(os.environ.get("SWIGGY_PER_MIN", "15"))      # our own cap, below where Swiggy blocked us
+SWIGGY_PER_15MIN = int(os.environ.get("SWIGGY_PER_15MIN", "70"))
+
+
 class Swiggy:
     """One MCP session owned by a background task (anyio contexts must stay in one task).
     Requests use self.session; on any failure they flag `broken`, the task reconnects, the request retries once."""
@@ -133,12 +141,23 @@ class Swiggy:
             await asyncio.sleep(delay)
 
     async def call(self, tool: str, args: dict) -> tuple[bool, dict]:
-        """Returns (ok, data). Waits for a live session; retries once after a reconnect."""
+        """Returns (ok, data). Raises SwiggyDown quickly when Swiggy is unavailable or our budget is spent."""
         t = time.perf_counter()
+        now = time.time()
+        recent = getattr(self, "recent", [])
+        self.recent = recent = [x for x in recent if now - x < 900]
+        once = tool == "checkout"  # never retried, never blocked by our own budget: a retry could order twice
+        if not once and (sum(1 for x in recent if now - x < 60) >= SWIGGY_PER_MIN or len(recent) >= SWIGGY_PER_15MIN):
+            log(f"swiggy {tool} SKIPPED: own request budget reached ({len(recent)} in 15 min)")
+            raise SwiggyDown("budget")
         res = None
         for attempt in (1, 2):
-            await asyncio.wait_for(self.ready.wait(), 20)
+            try:
+                await asyncio.wait_for(self.ready.wait(), 3 if attempt == 1 else 6)
+            except asyncio.TimeoutError:
+                raise SwiggyDown("offline")
             session = self.session
+            self.recent.append(time.time())
             try:
                 res = await asyncio.wait_for(session.call_tool(tool, args), 25)
                 break
@@ -146,7 +165,9 @@ class Swiggy:
                 log(f"swiggy {tool} failed ({e!r}); attempt {attempt}")
                 self.ready.clear()
                 self.broken.set()
-                if attempt == 2:
+                if "429" in repr(e):
+                    raise SwiggyDown("rate limited")
+                if attempt == 2 or once:
                     raise
                 await asyncio.sleep(0.2)
         sc = res.structuredContent
@@ -431,6 +452,13 @@ def tool(name: str):
             else:
                 try:
                     out = await fn(args)
+                except SwiggyDown as e:
+                    log(f"{name} SWIGGY DOWN ({e})")
+                    S.event("Swiggy not responding; told the caller", "info")
+                    out = {"ok": False, "swiggy_unavailable": True,
+                           "message": "Swiggy is not responding right now. Nothing was added, changed or ordered. Say: "
+                                      "'Swiggy अभी जवाब नहीं दे रहा। एक मिनट में फिर से कोशिश करते हैं।' Remember the caller's list "
+                                      "and offer to try again in a minute. Never claim anything was added or ordered."}
                 except Exception as e:
                     log(f"{name} EXCEPTION {e!r}")
                     out = {"ok": False, "message": "That did not work just now. Tell the caller briefly and offer to try again. Do not claim it worked."}
@@ -468,7 +496,7 @@ SEARCH_CACHE: dict[str, tuple[float, bool, dict]] = {}
 async def search_one(query: str) -> dict:
     key = re.sub(r"\s+", " ", query.lower()).strip()
     hit = SEARCH_CACHE.get(key)
-    if hit and time.time() - hit[0] < 600:
+    if hit and time.time() - hit[0] < 1800:  # 30 min: fewer Swiggy requests
         ok, res = hit[1], hit[2]
     else:
         ok, res = await swiggy.call("search_products", {"query": query, "addressId": swiggy.address_id})
@@ -656,7 +684,16 @@ async def place_order(args):
             S.event("TEST MODE: order not sent")
             return {"ok": True, "placed": False, "test_mode": True,
                     "message": "Test mode is on, so the order was NOT sent to Swiggy. Tell the caller honestly: everything is ready, but this was a test and nothing was ordered."}
-        ok, data = await swiggy.call("checkout", {"addressId": swiggy.address_id, "paymentMethod": "Cash"})
+        try:
+            ok, data = await swiggy.call("checkout", {"addressId": swiggy.address_id, "paymentMethod": "Cash"})
+        except Exception as e:
+            log(f"CHECKOUT UNKNOWN ({e!r})")
+            S.last_order = {"status": "failed", "at": time.time(),
+                            "message": "Swiggy did not answer, so we can't tell whether the order went through. Check the Swiggy app."}
+            S.event("Order status unknown: check the Swiggy app")
+            return {"ok": False, "placed": "unknown",
+                    "message": "Swiggy did not answer, so it is NOT known whether the order went through. Do NOT try again. "
+                               "Say: 'Swiggy से जवाब नहीं आया। कृपया Swiggy app में Orders देख लीजिए, मैं दोबारा ऑर्डर नहीं कर रही।'"}
     msg = str(data.get("message") or "")[:400]
     order_id = data.get("orderId") or data.get("order_id") or data.get("order_group_id")
     if not order_id and isinstance(data.get("orders"), list) and data["orders"]:
