@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapna · Live</title>
+<script>{ const t = new URLSearchParams(location.search).get("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; }</script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f8f5,#10100f);--ink:light-dark(#191915,#fbfaf5);--muted:light-dark(#605f56,#c0bfb6);--tile:light-dark(white,#1c1c1a);--line:light-dark(#e5e4dd,#353532);--gold:light-dark(#f2e3a8,#3a3218);--edge:#c9a93a;--gap:1.4vw}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:var(--gap);padding:1.7vw 2.4vw 2vw;background:var(--bg);color:var(--ink);font:1.28vw/1.4 Geist,"Noto Sans Devanagari",system-ui,sans-serif;overflow-wrap:anywhere}
+header,h1,h2,.pill,.line,.pay,.ev>div,.right{display:flex;align-items:center;gap:.8vw;margin:0}
+h1{font-size:2.3vw;letter-spacing:-.05em}
+h1 svg{width:2.4vw;stroke:var(--edge);stroke-width:2.8;stroke-linecap:round}
+.right,h2 span,time{margin-left:auto}
+.sub{padding-left:1.2vw;margin-left:.5vw;border-left:1px solid var(--line)}
+.sub,.k,time,h2 span,small,.line,.p,s,.empty{color:var(--muted)}
+.pill{font-size:1.17vw;font-weight:500;padding:.53vw 1vw;border:1px solid var(--line);border-radius:4vw;background:var(--tile)}
+#mode:empty{display:none}
+#mode.on,.tag.blocked,.cut{background:var(--ink);color:var(--bg)}
+#callpill.on,.tag.order,.order,.user .msg,.qty,#f-pay{background:var(--gold)}
+.dot{width:.68vw;height:.68vw;background:var(--muted);border-radius:50%}
+.on .dot{background:var(--edge);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.stats,.cols{display:grid;gap:var(--gap);grid-template-columns:repeat(4,1fr)}
+.stats,article{background:var(--tile);border-radius:1.7vw;border:1px solid var(--line);overflow:hidden}
+.stats{gap:0}
+.fig{padding:1.35vw 1.65vw;position:relative}
+.fig+.fig{border-left:1px solid var(--line)}
+.v{font-size:3.8vw;font-weight:600;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;transform-origin:left}
+.k{margin-top:.4vw;font-size:1.23vw;font-weight:500}
+#f-pay .k{color:inherit}
+.bump .v{animation:bump 280ms cubic-bezier(.23,1,.32,1)}
+@keyframes bump{from{transform:scale(1.12);opacity:.55}}
+.cols{grid-template-columns:1.35fr 1.12fr 1fr;min-height:0}
+article{display:flex;flex-direction:column;min-height:0}
+h2{font-size:1.55vw;font-weight:600;letter-spacing:-.035em;border-bottom:1px solid var(--line);padding:1.35vw 1.5vw}
+h2 span{font-size:1.1vw;font-weight:500;letter-spacing:0}
+.scroll{overflow:auto;scrollbar-width:none;padding:var(--gap);min-height:0;flex:1}
+.scroll::-webkit-scrollbar{display:none}
+.empty{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1.2vw}
+.empty svg{width:4vw;stroke:currentColor;stroke-width:1.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#orb{width:14vw;display:grid;place-items:center}
+#orb>*{grid-area:1/1}
+#orb svg{width:100%;stroke:var(--edge);stroke-width:1.1;stroke-opacity:.5}
+#orb b{display:grid;place-items:center;width:47%;aspect-ratio:1;background:var(--gold);border-radius:50%;font:600 3.6vw/1 "Noto Sans Devanagari",sans-serif;padding-top:7%;color:var(--ink)}
+.m{max-width:94%;width:fit-content;margin-bottom:1.1vw}
+.user{margin-left:auto}
+.user small{text-align:right}
+small{display:block;font-size:1.08vw;font-weight:600;margin:0 .3vw .4vw}
+.msg{font-size:1.6vw;line-height:1.4;letter-spacing:-.015em;padding:.85vw 1.1vw;background:var(--bg);border-radius:.35vw 1.4vw 1.4vw}
+.user .msg{border-radius:1.4vw .35vw 1.4vw 1.4vw}
+.interim .msg{opacity:.65}
+.tag,.cut,.qty{display:inline-block;font-size:1.02vw;font-weight:600;padding:.15vw .55vw;border-radius:.5vw}
+.tag{border:1px solid var(--line)}
+.item{display:grid;grid-template-columns:4.3vw 1fr auto;gap:.85vw;align-items:center;padding:.9vw 0}
+.item img,.ph{width:4.3vw;height:4.3vw;object-fit:contain;background:var(--bg);border-radius:.8vw}
+.p,s{font-size:1.09vw;margin-top:.2vw;display:block;font-weight:400}
+.r{text-align:right}
+.r,.line,.pay{font-variant-numeric:tabular-nums}
+.flash{animation:flash 280ms ease}
+@keyframes flash{0%,50%{background:var(--gold)}}
+#bill:not(:empty),#order:not(:empty){padding:1vw var(--gap);max-height:32%;overflow:auto;border-top:1px solid var(--line)}
+.line,.pay{justify-content:space-between}
+.pay{font-size:1.8vw;font-weight:600;margin-top:.4vw}
+.order{border-radius:1vw;padding:.9vw;font-weight:600}
+.order small{margin:.25vw 0 0;font-weight:400;color:inherit}
+.ev{padding:1vw 0}
+.ev>div{margin-bottom:.5vw}
+.ev+.ev,.item+.item{border-top:1px solid var(--line)}
+.ev:first-child,.item:first-child{padding-top:0}
+time{font:500 1vw "Geist Mono",monospace}
+@media(min-aspect-ratio:5/3){
+ .fig,h2{padding-block:1vw}
+ .item{padding-block:.6vw}
+ #cartBox,#order:not(:empty),#bill:not(:empty){padding-block:.7vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 12v4M8 7v14M14 2v24M20 8v12M26 12v4"/></svg>Sapna</h1>
+<span class="sub">Hinglish voice shopping on Swiggy Instamart · Built on Bolna</span>
+<div class="right"><span id="mode" class="pill"></span><span class="pill" id="callpill"><i class="dot"></i><span id="calltext">Waiting for a call</span></span></div>
+</header>
+<section class="stats">
+<div class="fig" id="f-int"><div class="v" id="s-int">0</div><div class="k">Interruptions handled</div></div>
+<div class="fig" id="f-cor"><div class="v" id="s-cor">0</div><div class="k">Corrections &amp; removals</div></div>
+<div class="fig" id="f-blk"><div class="v" id="s-blk">0</div><div class="k">Unsafe requests blocked</div></div>
+<div class="fig" id="f-pay"><div class="v" id="s-pay">₹0</div><div class="k">To pay on Swiggy</div></div>
+</section>
+<section class="cols">
+<article>
+<h2>Conversation <span id="lines"></span></h2>
+<div class="scroll" id="convoBox"><div id="convo"></div>
+<div class="empty" id="waiting"><div id="orb" aria-hidden="true"><svg viewBox="-110 -110 220 220"></svg><b>स</b></div><span id="prompt">Tap “Talk to Sapna” on the phone.</span></div>
+</div>
+</article>
+<article>
+<h2>Swiggy Instamart cart <span id="count"></span></h2>
+<div class="scroll" id="cartBox"><div id="items"></div>
+<div class="empty" id="basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Your cart is empty</div>
+</div><div id="bill"></div><div id="order"></div>
+</article>
+<article>
+<h2>What Sapna did</h2>
+<div class="scroll" id="evBox"><div id="events"></div>
+<div class="empty" id="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>No actions yet</div>
+</div>
+</article>
+</section>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
+const money=n=>"₹"+Math.round(n||0)
+$("orb").firstChild.innerHTML=Array.from({length:12},(_,i)=>
+  `<ellipse rx="${93+10*Math.sin(i*Math.PI/6)}" ry="58" transform="rotate(${i*15})"/>`).join("")
+function stat(key,value){
+  const node=$("s-"+key)
+  if(node.textContent===String(value))return
+  node.textContent=value
+  const f=$("f-"+key)
+  f.classList.remove("bump")
+  void f.offsetWidth
+  f.classList.add("bump")
+}
+const bottom=id=>{$(id).scrollTop=$(id).scrollHeight}
+let lastConvo="",lastCart="",lastEv="",qtys=new Map()
+async function poll(){
+  let s
+  try{s=await (await fetch("/api/state",{cache:"no-store"})).json()}catch{return}
+  const {live,stats,cart,order:o}=s
+  const {lines=[],call,updated}=live
+  const active=call==="active"&&Date.now()/1000-updated<600
+  $("mode").textContent=!s.swiggy?"Swiggy reconnecting":s.mode==="live"?"Live orders":"Test mode"
+  $("mode").className="pill"+(s.mode==="live"&&s.swiggy?" on":"")
+  $("callpill").classList.toggle("on",active)
+  $("calltext").textContent=active?"On a call":lines.length||call==="ended"?"Call ended":"Waiting for a call"
+  $("prompt").textContent=active?"Waiting for speech…":call==="connecting"?"Connecting…":"Tap “Talk to Sapna” on the phone."
+  stat("int",stats.interruptions)
+  stat("cor",stats.corrections)
+  stat("blk",stats.blocked)
+  stat("pay",money(cart.to_pay))
+  const key=JSON.stringify(lines)
+  if(key!==lastConvo){
+    lastConvo=key
+    $("waiting").style.display=lines.length?"none":""
+    $("lines").textContent=lines.length?lines.length+(lines.length===1?" line":" lines"):""
+    $("convo").innerHTML=lines.map(l=>`<div class="m${l.role==="user"?" user":""}${l.interim?" interim":""}">
+      <small>${l.role==="user"?"Caller":"Sapna"} ${l.interrupted?'<span class="cut">interrupted</span>':""}</small>
+      <div class="msg">${esc(l.text)}</div></div>`).join("")
+    bottom("convoBox")
+  }
+  const ck=JSON.stringify([cart,o])
+  if(ck!==lastCart){
+    lastCart=ck
+    const items=cart.items||[]
+    $("basket").style.display=items.length?"none":""
+    $("count").textContent=items.length?items.length+(items.length===1?" item":" items"):""
+    $("items").innerHTML=items.map(i=>`<div class="item${qtys.get(i.id)!==i.qty?" flash":""}">
+      ${i.image?`<img src="${esc(i.image)}" alt="">`:'<span class="ph"></span>'}
+      <div><b>${esc(i.name)}</b><div class="p"><span class="qty">${esc(i.qty)}×</span> ${esc(i.pack)}</div></div>
+      <b class="r">${money(i.price)}${i.mrp>i.price?`<s>${money(i.mrp)}</s>`:""}</b></div>`).join("")
+    qtys=new Map(items.map(i=>[i.id,i.qty]))
+    $("bill").innerHTML=items.length?(cart.lines||[]).map(l=>`<div class="line"><span>${esc(l.label)}</span><span>${esc(l.value)}</span></div>`).join("")+
+      `<div class="pay">To pay <span>${money(cart.to_pay)}</span></div>`:""
+    $("order").innerHTML=!o?"":o.status==="placed"?
+      `<div class="order">Instamart order placed<small>${money(o.to_pay)} · Cash on delivery</small></div>`:
+      o.status==="test"?'<div class="order">Order ready<small>Nothing sent to Swiggy.</small></div>':
+      `<div class="order">Order not placed<small>${esc(o.message)}</small></div>`
+    $("items").querySelector(".flash")?.scrollIntoView({block:"nearest"})
+  }
+  const events=(s.events||[]).filter(e=>e.kind!=="info")
+  const ek=JSON.stringify(events)
+  if(ek!==lastEv){
+    lastEv=ek
+    $("quiet").style.display=events.length?"none":""
+    $("events").innerHTML=events.map(e=>`<div class="ev"><div><span class="tag ${esc(e.kind)}">${esc(e.kind)}</span>
+      <time>${new Date(e.t*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time></div>${esc(e.text)}</div>`).join("")
+    bottom("evBox")
+  }
+}
+setInterval(poll,700)
+poll()
+</script>
+</body>
+</html>

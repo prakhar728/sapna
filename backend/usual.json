@@ -1,0 +1,10 @@
+{
+  "name": "Mummy's usual",
+  "items": [
+    {"say": "Amul Taaza doodh, aadha litre", "query": "amul taaza milk", "pack": "500 ml", "qty": 2},
+    {"say": "pyaaz, ek kilo", "query": "onion", "pack": "1 kg", "qty": 1},
+    {"say": "tamatar, aadha kilo", "query": "tomato", "pack": "500 g", "qty": 1},
+    {"say": "Amul butter", "query": "amul butter", "pack": "100 g", "qty": 1},
+    {"say": "Parle-G biscuit", "query": "parle g biscuit", "qty": 1}
+  ]
+}

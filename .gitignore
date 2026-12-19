@@ -1,0 +1,16 @@
+# secrets and logins
+.env
+.env.*
+.swiggy/
+# runtime data (call logs can contain what callers said)
+backend/tool_calls.log
+*.log
+# local backups and caches
+*.bak
+__pycache__/
+.DS_Store
+node_modules/
+# third-party docs copied locally (large)
+docs/llms-full.txt
+docs/llms.txt
+!.env.example

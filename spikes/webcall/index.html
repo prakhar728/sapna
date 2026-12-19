@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Didi call test</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #0b0b0b); --fg: light-dark(#0b0b0b, #f5f5f5);
+          --muted: light-dark(#6e6e6e, #9a9a9a); --line: light-dark(#e6e6e6, #262626); --surface: light-dark(#f7f7f6, #141414);
+          --accent: light-dark(#f2e3a8, #3a3218); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, system-ui, sans-serif;
+         padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 240px max(16px, env(safe-area-inset-left)); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--line);
+         padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  #stop { background: #c0392b; color: #fff; border-color: transparent; }
+  h1 { font-size: 24px; margin: 4px 0 2px; }
+  p.sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { font: inherit; font-weight: 600; min-height: 56px; border-radius: 14px; border: 1px solid var(--line);
+           background: var(--surface); color: var(--fg); }
+  button.on { background: var(--fg); color: var(--bg); }
+  #stop { width: 100%; margin-top: 8px; }
+  .wide { width: 100%; margin-bottom: 8px; }
+  #state { margin: 0 0 6px; }
+  #state { margin: 14px 0 6px; font-weight: 600; }
+  #err { color: #c0392b; font-size: 15px; min-height: 1em; }
+  #meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 14px; }
+  #meter > div { height: 100%; width: 0; background: var(--fg); transition: width 80ms linear; }
+  #log { display: grid; gap: 8px; }
+  .l { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .l.user { background: var(--accent); border-color: transparent; }
+  .l small { display: block; color: var(--muted); font-size: 12px; }
+  .l.interim { opacity: .6; }
+  .cut { font-size: 12px; font-weight: 600; margin-left: 6px; }
+</style>
+</head>
+<body>
+<h1>Didi call test</h1>
+<p class="sub">Use headphones. Read a messy grocery list, interrupt her, change your mind.</p>
+<div id="err"></div>
+<div id="log"></div>
+<div class="bar">
+  <div id="state">idle</div>
+  <div id="meter"><div></div></div>
+  <button id="tool" class="wide">Talk: Swiggy search test</button>
+  <div class="row">
+    <button id="sarvam">Talk (Sarvam STT)</button>
+    <button id="soniox">Talk (Soniox STT)</button>
+  </div>
+  <button id="stop">Hang up</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  let call = null, startedAt = 0;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function render(lines) {
+    const follow = window.innerHeight + window.scrollY >= document.body.scrollHeight - 220;
+    $("log").innerHTML = (lines || []).map((l) => {
+      const role = String(l.role).toLowerCase().includes("user") ? "user" : "agent";
+      return `<div class="l ${role}${l.interim ? " interim" : ""}"><small>${role === "user" ? "You" : "Didi"}${
+        l.interrupted ? '<span class="cut">cut off by caller</span>' : ""}</small>${esc(l.text)}</div>`;
+    }).join("");
+    if (follow) window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  async function start(which) {
+    $("err").textContent = "";
+    if (call) { try { await call.stop(); } catch {} }
+    document.querySelectorAll("#tool, .row button").forEach((b) => b.classList.toggle("on", b.id === which));
+    render([]);
+    call = new BolnaWebCall({ sessionUrl: `/api/bolna-session?agent=${which}`, transcript: "interim" });
+    call.on("state-change", (s) => {
+      if (s === "active") startedAt = Date.now();
+      $("state").textContent = `${which}: ${s}`;
+    });
+    call.on("call-end", (e) => { $("state").textContent = `${which}: ended (${e?.reason ?? "?"}) after ${startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0}s`; });
+    call.on("error", (e) => { $("err").textContent = `${e?.code ?? "error"}: ${e?.message ?? e}`; });
+    call.on("volume-level", (v) => { const n = typeof v === "number" ? v : (v?.level ?? v?.local ?? 0); $("meter").firstElementChild.style.width = `${Math.min(100, n * 100)}%`; });
+    call.on("transcript", () => render(call.getTranscript()));
+    try { await call.start(); } catch (e) { $("err").textContent = `${e?.code ?? "start failed"}: ${e?.message ?? e}`; }
+  }
+
+  $("sarvam").onclick = () => start("sarvam");
+  $("soniox").onclick = () => start("soniox");
+  $("tool").onclick = () => start("tool");
+  $("stop").onclick = () => call?.stop();
+}
+</script>
+</body>
+</html>

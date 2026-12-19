@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapna · live</title>
+<script>{ const t = new URLSearchParams(location.search).get("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark;
+    --bg: light-dark(#ffffff, #0b0b0b); --fg: light-dark(#0b0b0b, #f5f5f5); --muted: light-dark(#6e6e6e, #9a9a9a);
+    --line: light-dark(#e6e6e6, #262626); --surface: light-dark(#f7f7f6, #141414);
+    --accent: light-dark(#f2e3a8, #3a3218); --edge: #c9a93a; }
+  :root[data-theme="dark"] { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.45 Geist, system-ui, sans-serif;
+         display: grid; grid-template-rows: auto auto 1fr; gap: 18px; padding: 24px 32px; overflow: hidden; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -0.03em; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .right { display: flex; gap: 10px; align-items: center; }
+  .pill { font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); }
+  .pill.on { background: var(--fg); color: var(--bg); border-color: transparent; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin-right: 8px; vertical-align: 1px; }
+  .pill.on .dot { background: #e5484d; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .fig { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .fig .v { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fig .k { font-size: 14px; color: var(--muted); }
+  .fig.bump { animation: bump .9s ease-out; }
+  @keyframes bump { 0% { background: var(--accent); } 100% { background: var(--surface); } }
+
+  .cols { display: grid; grid-template-columns: 1.35fr 1fr 0.9fr; gap: 18px; min-height: 0; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; min-height: 0; }
+  .col h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; }
+  .scroll { overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  #convo { display: flex; flex-direction: column; gap: 10px; }
+  .m { max-width: 92%; padding: 10px 14px; border-radius: 14px; font-size: 21px; line-height: 1.35; background: var(--bg); border: 1px solid var(--line); }
+  .m.user { align-self: flex-end; background: var(--accent); border-color: transparent; }
+  .m small { display: block; font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+  .m.interim { opacity: .55; }
+  .cut { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 8px; background: var(--fg); color: var(--bg); margin-left: 6px; }
+
+  .item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; }
+  .item img, .item .ph { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--bg); }
+  .item .n { font-weight: 600; font-size: 18px; line-height: 1.25; }
+  .item .p { color: var(--muted); font-size: 15px; }
+  .item .r { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 18px; text-align: right; }
+  .item .r s { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+  .qty { font-weight: 700; background: var(--fg); color: var(--bg); border-radius: 8px; padding: 0 7px; margin-right: 6px; }
+  .item.flash { animation: flash 1.8s ease-out; }
+  @keyframes flash { 0%,30% { background: var(--accent); } 100% { background: transparent; } }
+  .bill { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; font-size: 15px; }
+  .bill div { display: flex; justify-content: space-between; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bill .pay { color: var(--fg); font-weight: 700; font-size: 24px; margin-top: 4px; }
+  .order { margin-top: 12px; background: var(--accent); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 20px; }
+  .order small { display: block; font-weight: 400; font-size: 15px; }
+  .empty { color: var(--muted); font-size: 17px; }
+
+  .ev { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .ev:first-child { border-top: 0; }
+  .ev time { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .tag { font-size: 12px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+  .tag.blocked { background: var(--fg); color: var(--bg); border-color: transparent; }
+  .tag.order { background: var(--accent); border-color: transparent; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sapna <span>· Hinglish voice shopping on Swiggy Instamart, built on Bolna</span></h1>
+  <div class="right"><span class="pill" id="mode">…</span><span class="pill" id="callpill"><span class="dot"></span><span id="calltext">Waiting for a call</span></span></div>
+</header>
+
+<section class="stats">
+  <div class="fig" id="f-int"><div class="v" id="s-int">0</div><div class="k">Interruptions handled</div></div>
+  <div class="fig" id="f-cor"><div class="v" id="s-cor">0</div><div class="k">Corrections and removals</div></div>
+  <div class="fig" id="f-blk"><div class="v" id="s-blk">0</div><div class="k">Unsafe requests blocked</div></div>
+  <div class="fig" id="f-pay"><div class="v" id="s-pay">₹0</div><div class="k">Cart to pay, from Swiggy</div></div>
+</section>
+
+<section class="cols">
+  <div class="col"><h2>Conversation <span id="lines"></span></h2><div class="scroll" id="convoBox"><div id="convo"><div class="empty">Tap “Talk to Sapna” on the phone.</div></div></div></div>
+  <div class="col"><h2>Swiggy Instamart cart <span id="count"></span></h2><div class="scroll"><div id="items"></div><div id="bill"></div><div id="order"></div></div></div>
+  <div class="col"><h2>What Sapna did</h2><div class="scroll" id="evBox"><div id="events"></div></div></div>
+</section>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => (n == null ? "₹0" : "₹" + Math.round(n));
+  const prev = { int: 0, cor: 0, blk: 0, pay: 0 }, qtys = {};
+  let lastConvo = "", lastEv = "";
+  function stat(key, id, fig, val, text) {
+    $(id).textContent = text ?? val;
+    if (val !== prev[key]) { const f = $(fig); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); prev[key] = val; }
+  }
+  async function poll() {
+    let s; try { s = await (await fetch("/api/state", { cache: "no-store" })).json(); } catch { return; }
+    $("mode").textContent = !s.swiggy ? "Swiggy reconnecting" : s.mode === "live" ? "Live orders" : "Test mode";
+    $("mode").className = "pill" + (s.mode === "live" && s.swiggy ? " on" : "");
+    const active = s.live.call === "active" && Date.now() / 1000 - s.live.updated < 600;
+    $("callpill").className = "pill" + (active ? " on" : "");
+    $("calltext").textContent = active ? "On a call" : s.live.lines.length ? "Call ended" : "Waiting for a call";
+
+    stat("int", "s-int", "f-int", s.stats.interruptions);
+    stat("cor", "s-cor", "f-cor", s.stats.corrections);
+    stat("blk", "s-blk", "f-blk", s.stats.blocked);
+    stat("pay", "s-pay", "f-pay", Math.round(s.cart.to_pay || 0), money(s.cart.to_pay));
+
+    const lines = s.live.lines || [];
+    const key = JSON.stringify(lines);
+    if (key !== lastConvo) {
+      lastConvo = key;
+      $("lines").textContent = lines.length ? `${lines.length} lines` : "";
+      $("convo").innerHTML = lines.length ? lines.map((l) => `<div class="m ${l.role === "user" ? "user" : ""}${l.interim ? " interim" : ""}"><small>${l.role === "user" ? "Caller" : "Sapna"}${l.interrupted ? '<span class="cut">interrupted</span>' : ""}</small>${esc(l.text)}</div>`).join("")
+        : `<div class="empty">Tap “Talk to Sapna” on the phone.</div>`;
+      $("convoBox").scrollTop = $("convoBox").scrollHeight;
+    }
+
+    const items = s.cart.items || [];
+    $("count").textContent = items.length ? `${items.length} items` : "";
+    $("items").innerHTML = items.length ? items.map((i) => {
+      const fl = qtys[i.id] !== i.qty ? " flash" : "";
+      return `<div class="item${fl}">${i.image ? `<img src="${esc(i.image)}" alt="">` : `<span class="ph"></span>`}<div><div class="n">${esc(i.name)}</div><div class="p"><span class="qty">${i.qty}×</span>${esc(i.pack)}</div></div><div class="r">${money(i.price)}${i.mrp && i.price && i.mrp > i.price ? `<s>${money(i.mrp)}</s>` : ""}</div></div>`;
+    }).join("") : `<div class="empty">Empty</div>`;
+    Object.keys(qtys).forEach((k) => delete qtys[k]); items.forEach((i) => (qtys[i.id] = i.qty));
+    $("bill").innerHTML = items.length ? `<div class="bill">${(s.cart.lines || []).map((l) => `<div><span>${esc(l.label)}</span><span>${esc(l.value)}</span></div>`).join("")}<div class="pay"><span>To pay</span><span>${money(s.cart.to_pay)}</span></div></div>` : "";
+    const o = s.order;
+    $("order").innerHTML = !o ? "" : o.status === "placed" ? `<div class="order">Instamart order placed<small>${money(o.to_pay)} · cash on delivery</small></div>`
+      : o.status === "test" ? `<div class="order">Order ready<small>Test mode: nothing was sent to Swiggy</small></div>` : `<div class="order">Order not placed<small>${esc(o.message)}</small></div>`;
+
+    const ev = (s.events || []).filter((e) => e.kind !== "info");
+    const ek = JSON.stringify(ev);
+    if (ek !== lastEv) {
+      lastEv = ek;
+      $("events").innerHTML = ev.length ? ev.map((e) => `<div class="ev"><time>${new Date(e.t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time><div><span class="tag ${esc(e.kind)}">${esc(e.kind)}</span>${esc(e.text)}</div></div>`).join("") : `<div class="empty">Nothing yet</div>`;
+      $("evBox").scrollTop = $("evBox").scrollHeight;
+    }
+  }
+  setInterval(poll, 700); poll();
+}
+</script>
+</body>
+</html>

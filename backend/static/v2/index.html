@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sapna">
+<title>Sapna</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f8f8f5;--ink:#191915;--muted:#605f56;--tile:white;--line:#e5e4dd;--gold:#f2e3a8;--edge:#c9a93a;--ease:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#10100f;--ink:#fbfaf5;--muted:#c0bfb6;--tile:#1c1c1a;--line:#33332f;--gold:#3a3218}
+}
+*{box-sizing:border-box}
+body{margin:auto;max-width:560px;background:var(--bg);color:var(--ink);font:17px/1.45 Geist,"Noto Sans Devanagari",system-ui,sans-serif;overflow-wrap:anywhere}
+main,footer{padding-inline:max(min(5%,28px),env(safe-area-inset-left)) max(min(5%,28px),env(safe-area-inset-right))}
+main{min-height:calc(100svh - 104px - env(safe-area-inset-bottom));padding-top:calc(20px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:12px}
+header,h1,h2,summary,button,.pay,.bill,.big{display:flex;align-items:center;gap:10px;margin:0}
+header,.bill,.pay{justify-content:space-between}
+h1{font-size:27px;letter-spacing:-1px}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1 svg{stroke:var(--edge);stroke-width:2.8;width:30px;height:30px}
+#mode{border:1px solid var(--line);border-radius:32px;background:var(--tile);font-size:15px;font-weight:500;padding:6px 13px;text-align:center}
+#mode:empty,#you:empty,#err:empty{display:none}
+#mode.live,.order,.tag.order,#you,.qty{background:var(--gold)}
+#mode.warn,.tag.blocked,.cut{background:var(--ink);color:var(--bg)}
+.hero{flex:1;display:grid;justify-items:center;align-content:center;text-align:center;padding:16px 0 24px;gap:9px}
+#orb{width:clamp(140px,27svh,244px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:8px}
+#orb>*{grid-area:1/1}
+#orb svg{transition:transform 160ms var(--ease);width:100%;height:100%;stroke:var(--edge);stroke-width:.85;stroke-opacity:.8}
+#orb b{display:grid;place-items:center;width:47%;aspect-ratio:1;border-radius:50%;background:var(--gold);font:600 clamp(36px,7svh,64px)/1 "Noto Sans Devanagari",sans-serif;padding-top:7%}
+.listening #orb svg{animation:listen 3s ease-in-out infinite}
+@keyframes listen{50%{transform:scale(.94) rotate(12deg)}}
+#status{font-size:clamp(25px,7vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+#caption{color:var(--muted);text-wrap:balance;max-width:25em;font-size:18px}
+body:not(.idle) #status{color:var(--muted);font-size:18px;font-weight:500}
+body:not(.idle) #caption{font-size:24px;font-weight:500;color:var(--ink);line-height:1.4}
+#you{justify-self:end;max-width:90%;padding:10px 16px;border-radius:22px 22px 5px 22px;text-align:left}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article,details{background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:17px}
+.tiles:not(.empty) article{grid-column:1/-1}
+h2,summary,.big{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.empty h2{flex-direction:column;align-items:start;gap:17px}
+.empty article{padding:16px 12px}
+#count:empty{display:none}
+li.hint{padding:0}
+.empty h2{font-size:clamp(17px,4.5vw,18px)}
+#log:empty:after{content:"No conversation yet";display:block;padding-bottom:14px;color:var(--muted)}
+@media(max-height:740px){.hero{padding:6px 0 12px}.empty h2{gap:10px}}
+#count{font-size:16px;font-weight:400;margin-left:auto}
+.hint,#count,.to,.bill,.p,s,small{color:var(--muted)}
+.hint{margin-top:3px}
+summary{cursor:pointer;min-height:58px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px auto}
+[open] summary:after{transform:rotate(225deg)}
+details{padding-block:0}
+.l,li,.item,.pay{padding:13px 0;border-top:1px solid var(--line)}
+small{display:block;font-size:15px;font-weight:600}
+.interim{opacity:.7}
+ul{padding:0;margin:0;list-style:none}
+li,.item,.bill{display:flex;align-items:center;gap:10px}
+li{align-items:baseline}
+.tag,.cut,.qty{display:inline-block;font-size:14px;font-weight:600;padding:2px 8px;border-radius:9px;background-color:var(--line)}
+.tag.blocked,.cut{background:var(--ink)}
+.tag.order{background:var(--gold)}
+.item:first-child,li:first-child{border:none}
+.item img,.ph{width:54px;height:54px;object-fit:contain;flex:none;border-radius:12px;background:var(--bg)}
+.r{margin-left:auto;text-align:right;white-space:nowrap}
+s{font-size:15px;display:block;font-weight:400}
+.pay{font-size:24px;margin-top:12px;font-weight:600}
+.bill,.pay,.r{font-variant-numeric:tabular-nums}
+.enter{animation:arrive 250ms var(--ease)}
+.flash{animation:change 280ms ease}
+.leave{animation:away 200ms var(--ease) forwards}
+@keyframes arrive{from{transform:translateY(10px);opacity:0}40%{background:var(--gold)}}
+@keyframes change{0%,50%{background:var(--gold)}}
+@keyframes away{to{transform:translateX(-12px);opacity:0}}
+footer{position:sticky;bottom:0;background:var(--bg);padding-block:18px calc(18px + env(safe-area-inset-bottom))}
+#err{text-align:center;margin-bottom:12px}
+button{width:100%;min-height:68px;border:0;border-radius:40px;background:#f2e3a8;color:#191915;justify-content:center;font:inherit;font-weight:600;font-size:21px;touch-action:manipulation;transition:transform 160ms var(--ease)}
+button:active{transform:scale(.98)}
+button.on{background:var(--ink);color:var(--bg)}
+button.on .mic,button:not(.on) .end{display:none}
+@media(max-width:374px){.empty h2{font-size:17px}.empty article{padding:12px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#orb svg{transform:none!important}.leave{opacity:0}}
+</style>
+</head>
+<body class="idle">
+<main>
+<header>
+<h1><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 12v4M8 7v14M14 2v24M20 8v12M26 12v4"/></svg>Sapna</h1>
+<span id="mode"></span>
+</header>
+<section class="hero">
+<div id="orb" aria-hidden="true"><svg viewBox="-110 -110 220 220"></svg><b>स</b></div>
+<div id="status" role="status" lang="hi">आज क्या मँगवाना है?</div>
+<div id="caption">Try saying “Ek kilo pyaaz aur do packet doodh”</div>
+<div id="you"></div>
+</section>
+<article class="order" id="order" hidden role="status"></article>
+<div class="tiles empty" id="tiles">
+<article>
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Instamart cart <span id="count"></span></h2>
+<div id="items"><div class="hint">Empty</div></div><div id="bill"></div>
+</article>
+<article>
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>What Sapna did</h2>
+<ul id="feed"><li class="hint">Nothing yet</li></ul>
+</article>
+</div>
+<details id="tx"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4ZM8 9h8m-8 4h5"/></svg>Full conversation</summary><div id="log"></div></details>
+</main>
+<footer>
+<div id="err" role="alert"></div>
+<button id="talk">
+<svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></svg>
+<svg class="end" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15v-3q10-9 20 0v3l-5 1-2-4H9l-2 4Z"/></svg>
+<span id="label">Talk to Sapna</span>
+</button>
+</footer>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
+const money=n=>n==null?"":"₹"+Math.round(n)
+const agent=new URLSearchParams(location.search).get("agent")||"didi"
+const orb=$("orb")
+orb.firstChild.innerHTML=Array.from({length:48},(_,i)=>
+  `<ellipse rx="${93+10*Math.sin(i*Math.PI/6)}" ry="58" transform="rotate(${i*3.75})"/>`).join("")
+let call,live=false,lastVol=0,lastVolAt=0,mirrorT
+function mode(cls,text){
+  document.body.className=cls
+  $("status").lang=/[ऀ-ॿ]/.test(text)?"hi":"en"
+  $("status").textContent=text
+}
+const rows=new Map()
+function cart(items){
+  const box=$("items")
+  box.querySelector(".hint")?.remove()
+  const ids=new Set()
+  for(const i of items){
+    ids.add(i.id)
+    let row=rows.get(i.id)
+    if(!row){
+      row=document.createElement("div")
+      box.append(row)
+      rows.set(i.id,row)
+    }
+    const key=JSON.stringify(i)
+    if(row.dataset.key===key&&!row.classList.contains("leave"))continue
+    clearTimeout(row.timer)
+    row.className="item"
+    void row.offsetWidth
+    row.classList.add(row.dataset.key?"flash":"enter")
+    row.dataset.key=key
+    row.innerHTML=`${i.image?`<img src="${esc(i.image)}" alt="" loading="lazy">`:'<span class="ph"></span>'}
+      <div><b>${esc(i.name)}</b><div class="p"><span class="qty">${esc(i.qty)}×</span> ${esc(i.pack)}</div></div>
+      <b class="r">${money(i.price)}${i.mrp>i.price?`<s>${money(i.mrp)}</s>`:""}</b>`
+  }
+  for(const [id,row] of rows){
+    if(ids.has(id)||row.classList.contains("leave"))continue
+    row.className="item leave"
+    row.timer=setTimeout(()=>{
+      row.remove()
+      rows.delete(id)
+      if(!rows.size)cart([])
+    },200)
+  }
+  if(!rows.size)box.innerHTML='<div class="hint">Empty</div>'
+}
+let previous=""
+async function poll(){
+  let s
+  try{s=await (await fetch("/api/state",{cache:"no-store"})).json()}catch{return}
+  const {items=[],lines=[],to_pay,address}=s.cart
+  const events=(s.events||[]).filter(e=>e.kind!=="info").slice(-6)
+  const o=s.order
+  const key=JSON.stringify([s.mode,s.swiggy,s.cart,events,o,s.tracking])
+  if(key===previous)return
+  previous=key
+  $("mode").textContent=!s.swiggy?"Swiggy reconnecting":s.mode==="live"?"Live orders":"Test mode"
+  $("mode").className=!s.swiggy?"warn":s.mode
+  $("tiles").classList.toggle("empty",!items.length&&!events.length)
+  $("count").textContent=items.length?items.length+(items.length===1?" item":" items"):""
+  cart(items)
+  $("bill").innerHTML=items.length?lines.map(l=>`<div class="bill"><span>${esc(l.label)}</span><span>${esc(l.value)}</span></div>`).join("")+
+    `<div class="pay">To pay <span>${money(to_pay)}</span></div><div class="to">Deliver to ${esc(address||"saved address")} · Cash on delivery</div>`:""
+  $("order").hidden=!o
+  const track=["statusMessage","status_message","orderStatus","status","etaText","eta","deliveryEta","message"].map(k=>s.tracking?.[k]).filter(Boolean).slice(0,2).join(" · ")
+  if(o)$("order").innerHTML=o.status==="placed"?
+    `<div class="big">Instamart order placed</div>${money(o.to_pay)} · Cash on delivery${track?" · "+esc(track):""}`:
+    o.status==="test"?'<div class="big">Order ready</div>Nothing sent to Swiggy.':
+    `<div class="big">Order not placed</div>${esc(o.message)}`
+  $("feed").innerHTML=events.map(e=>`<li><span class="tag ${esc(e.kind)}">${esc(e.kind)}</span><span>${esc(e.text)}</span></li>`).join("")||'<li class="hint">Nothing yet</li>'
+}
+setInterval(poll,900)
+poll()
+function onTranscript(){
+  const lines=call.getTranscript()
+  const last=lines.at(-1)
+  const a=[...lines].reverse().find(l=>l.role!=="user")
+  if(a)$("caption").textContent=a.text
+  $("you").textContent=last?.role==="user"?last.text:""
+  if(live&&last?.role==="user"&&last.interim)mode("listening","सुन रही हूँ…")
+  $("log").innerHTML=lines.map(l=>`<div class="l${l.interim?" interim":""}"><small>${l.role==="user"?"You":"Sapna"} ${l.interrupted?'<span class="cut">interrupted</span>':""}</small>${esc(l.text)}</div>`).join("")
+  clearTimeout(mirrorT)
+  mirrorT=setTimeout(()=>fetch("/api/transcript",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({call:live?"active":"ended",lines:lines.map(l=>({role:l.role,text:l.text,interrupted:!!l.interrupted,interim:!!l.interim}))})
+  }).catch(()=>{}),250)
+}
+setInterval(()=>{
+  if(!live)return
+  const speaking=Date.now()-lastVolAt<350&&lastVol>.03
+  if(speaking&&document.body.className!=="speaking")mode("speaking","Sapna बोल रही है")
+  if(!speaking&&document.body.className==="speaking")mode("listening","बोलिए, मैं सुन रही हूँ")
+  orb.firstChild.style.transform=speaking?`scale(${1+.13*Math.min(lastVol,1)}) rotate(${lastVol*24}deg)`:""
+},80)
+function setLive(on){
+  live=on
+  $("label").textContent=on?"Hang up":"Talk to Sapna"
+  $("talk").classList.toggle("on",on)
+  if(!on){lastVol=0;orb.firstChild.style.transform=""}
+}
+$("talk").onclick=async()=>{
+  if(live&&call){try{await call.stop()}catch{}return}
+  for(const id of ["caption","you","log","err"])$(id).textContent=""
+  const failure="Couldn't start the call. Try again."
+  try{
+    call=new BolnaWebCall({sessionUrl:"/api/bolna-session?agent="+encodeURIComponent(agent),transcript:"interim"})
+    call.on("state-change",s=>{if(s==="connecting")mode("connecting","Connecting…")})
+    call.on("call-start",()=>mode("listening","बोलिए, मैं सुन रही हूँ"))
+    call.on("call-end",()=>{setLive(false);mode("ended","Call ended. Tap to talk again.");onTranscript()})
+    call.on("error",e=>{$("err").textContent=e?.code==="mint_failed"?failure:"Problem: "+(e?.code??"error")})
+    call.on("volume-level",v=>{lastVol=typeof v==="number"?v:0;if(lastVol>.03)lastVolAt=Date.now()})
+    call.on("transcript",onTranscript)
+    setLive(true)
+    mode("connecting","Connecting…")
+    await call.start()
+  }catch{
+    setLive(false)
+    mode("ended","Tap to talk")
+    if(!$("err").textContent)$("err").textContent=failure
+  }
+}
+</script>
+</body>
+</html>
