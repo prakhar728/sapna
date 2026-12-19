@@ -138,9 +138,9 @@ export function Tested() {
 
 export function Team() {
   const people = [
-    { i: "P", name: "Prakhar", role: "Built Sapna" },
-    { i: "R", name: "Ripunjay Kashyap", role: "Built BrisaVoice" },
-    { i: "V", name: "Vinay Kumar Reddy", role: "Former delivery partner" },
+    { i: "P", name: "Prakhar Ojha", role: "Built Sapna", gh: "prakhar728" },
+    { i: "R", name: "Ripunjay Kashyap", role: "Built BrisaVoice", gh: "ripunjay-kashyap" },
+    { i: "V", name: "Vinay Kumar Reddy", role: "Former delivery partner", gh: "" },
   ];
   return (
     <section className="block-space" id="team">
@@ -151,6 +151,11 @@ export function Team() {
             <span className="avatar">{p.i}</span>
             <b className="text-xl tracking-tight">{p.name}</b>
             <span className="text-muted">{p.role}</span>
+            {p.gh && (
+              <a href={`https://github.com/${p.gh}`} className="gh" aria-label={`${p.name} on GitHub`}>
+                github.com/{p.gh} <ArrowUpRight size={15} />
+              </a>
+            )}
           </Reveal>
         ))}
       </div>

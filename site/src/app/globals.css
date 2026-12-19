@@ -236,8 +236,10 @@ h3{font-size:clamp(22px,2.1vw,30px);font-weight:550;letter-spacing:-.04em;line-h
 .steps p{font-size:17px;line-height:1.6;color:var(--muted);margin-top:10px;text-wrap:pretty}
 .tested .section-head{margin-bottom:16px}
 .tested .tabular-nums{margin-bottom:10px}
-.person{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center;padding:12px 0}
-.avatar{display:grid;place-items:center;width:62px;height:62px;background:var(--wash);border-radius:50%;grid-row:span 2;font-weight:600;font-size:22px;color:var(--blue-text)}
+.gh{display:inline-flex;align-items:center;gap:4px;width:fit-content;min-height:44px;font-size:15px;font-weight:500;color:var(--blue-text);text-underline-offset:3px}
+.gh:hover{text-decoration:underline}
+.person{display:grid;grid-template-columns:auto 1fr;grid-auto-rows:min-content;align-content:start;column-gap:18px;align-items:center;padding:12px 0}
+.avatar{display:grid;place-items:center;width:62px;height:62px;background:var(--wash);border-radius:50%;grid-row:span 3;align-self:start;font-weight:600;font-size:22px;color:var(--blue-text)}
 @media(hover:hover) and (pointer:fine){
   .product:hover{border-color:var(--blue);transform:translateY(-4px)}
   .product:hover .mini-phone,.product:hover .call-label{transform:translateY(-7px)}
