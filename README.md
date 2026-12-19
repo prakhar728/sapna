@@ -40,3 +40,12 @@ switch with `curl -X POST localhost:8787/admin/mode?m=live` (local only).
 | `spikes/` | the early tests: Swiggy login and probe, test agents, first web-call page |
 | `pitch/` | the pitch page |
 | `docs/reader-notes/` | our notes from reading Bolna's documentation |
+
+## Using a second Swiggy account
+
+```sh
+SWIGGY_ACCOUNT=teammate uv run spikes/swiggy_probe.py login   # saves .swiggy/token-teammate.json
+SWIGGY_ACCOUNT=teammate uv run backend/server.py              # restart the backend on that login
+```
+
+Orders go to that account's **default** Swiggy address, so set it to the delivery place in the Swiggy app first.

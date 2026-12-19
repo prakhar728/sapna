@@ -72,6 +72,10 @@ def spoken_name(name: str) -> str:
 
 
 # ---------------------------------------------------------------- Swiggy MCP
+# Which Swiggy login to use: .swiggy/token.json, or .swiggy/token-<name>.json with SWIGGY_ACCOUNT=<name>
+TOKEN_NAME = f"token-{os.environ['SWIGGY_ACCOUNT']}.json" if os.environ.get("SWIGGY_ACCOUNT") else "token.json"
+
+
 class SwiggyDown(Exception):
     """Swiggy is offline, rate limited, or our own request budget is spent: tools answer at once instead of hanging."""
 
@@ -106,7 +110,7 @@ class Swiggy:
         failures = 0
         while True:
             try:
-                token = json.loads((ROOT / ".swiggy/token.json").read_text())["access_token"]
+                token = json.loads((ROOT / ".swiggy" / TOKEN_NAME).read_text())["access_token"]
                 async with streamablehttp_client(SWIGGY_IM, headers={"Authorization": f"Bearer {token}"}) as (r, w, _):
                     async with ClientSession(r, w) as session:
                         await asyncio.wait_for(session.initialize(), 20)
@@ -117,7 +121,7 @@ class Swiggy:
                         self.broken.clear()
                         self.ready.set()
                         failures = 0
-                        log(f"swiggy connected, default address {(self.address_id or '?')[:20]}")
+                        log(f"swiggy connected ({TOKEN_NAME}), default address {(self.address_id or '?')[:20]}")
                         while not self.broken.is_set():  # keep-alive ping every 60 s
                             try:
                                 await asyncio.wait_for(self.broken.wait(), 240)
@@ -654,7 +658,7 @@ async def read_cart(args):
     S.reviewed, S.reviewed_at = S.fingerprint(), time.time()
     unavailable = [i["name"] for i in S.cart["items"] if not i["available"]]
     return {"ok": True, **cart_summary(), "to_pay_rupees": S.cart["to_pay"], "bill": S.cart["lines"],
-            "deliver_to": "your saved Work address", "payment": "cash on delivery", "unavailable": unavailable,
+            "deliver_to": f"your saved {((S.cart.get('address') or '').split(' · ')[0] or 'default')} address", "payment": "cash on delivery", "unavailable": unavailable,
             "note": "Read every item with its quantity EXACTLY as listed here (it may include items from earlier) and say the To Pay amount (it includes fees). Say it goes to the saved address and payment is cash on delivery. Then ask exactly: 'ऑर्डर कर दूँ?'. Place the order only after a clear yes to that question."}
 
 

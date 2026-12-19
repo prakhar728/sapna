@@ -36,7 +36,7 @@ PORT = int(os.environ.get("SWIGGY_CALLBACK_PORT", "9876"))
 REDIRECT_URI = os.environ.get("SWIGGY_REDIRECT_URI", f"http://localhost:{PORT}/callback")
 STATE_DIR = Path(__file__).resolve().parent.parent / ".swiggy"
 CLIENT_FILE = STATE_DIR / "client.json"
-TOKEN_FILE = STATE_DIR / "token.json"
+TOKEN_FILE = STATE_DIR / (f"token-{os.environ['SWIGGY_ACCOUNT']}.json" if os.environ.get("SWIGGY_ACCOUNT") else "token.json")
 
 ALLOWED_TOOLS = {"get_addresses", "search_products", "your_go_to_items", "get_cart"}
 
