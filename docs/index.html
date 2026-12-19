@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghar Tak: Sapna and BrisaVoice</title>
+<meta name="claude:search" content="Landing page for two Hinglish voice agents built on Bolna: Sapna, which lets parents order Swiggy Instamart groceries by talking, and BrisaVoice, which guides delivery riders to the right gate and door. Shows the delivery path from phone to door, the problem on both sides, how the two agents pass a note, and the team.">
+<meta name="description" content="Two Hinglish voice agents for both ends of a delivery: Sapna takes the order, BrisaVoice guides the rider to the door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&family=Noto+Sans+Devanagari:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f5f5f5);--muted:light-dark(#6e6e6e,#9a9a9a);
+  --line:light-dark(#e6e6e6,#262626);--surface:light-dark(#f7f7f6,#141414);--accent:light-dark(#f2e3a8,#3a3218);--edge:#c9a93a;
+  --sans:Geist,"Noto Sans Devanagari",-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(min-width:900px){:root{--gl:max(48px,env(safe-area-inset-left,0px));--gr:max(48px,env(safe-area-inset-right,0px))}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1336px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.hi{font-family:"Noto Sans Devanagari",var(--sans)}
+
+/* top bar */
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:10px}
+.mark{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;letter-spacing:-.02em;font-size:18px}
+.mark i{width:26px;height:26px;border-radius:50%;background:var(--accent);border:1.5px solid var(--edge);display:grid;place-items:center;font-style:normal;font-size:13px}
+nav .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){nav .chips .chip:first-child{display:none}}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* hero */
+.hero{padding-block:52px 28px;display:grid;gap:22px}
+.hero h1{font-size:clamp(2.4rem,1.2rem + 4.4vw,5rem);line-height:1.02;letter-spacing:-.045em;font-weight:800;max-width:21ch;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,1rem + .4vw,20px);max-width:60ch;line-height:1.55}
+mark{background:var(--accent);color:var(--ink);padding:0 5px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* the route: phone -> note -> rider -> door */
+.route{position:relative;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:0;margin:26px 0 8px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden}
+.stop{display:grid;gap:10px;justify-items:start;position:relative;z-index:1}
+.stop .who{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.stop .who b{color:var(--ink);font-weight:600}
+.bubble{background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 15px;font-size:16px;line-height:1.45;max-width:30ch;box-shadow:0 1px 0 var(--line)}
+.bubble.agent{background:var(--accent);border-color:transparent;border-radius:16px 16px 4px 16px}
+.bubble small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.bubble.agent small{color:inherit;opacity:.7}
+.wire{width:clamp(34px,5vw,80px);height:2px;background:repeating-linear-gradient(90deg,var(--edge) 0 8px,transparent 8px 14px);position:relative}
+.wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--edge);animation:run 2.6s linear infinite}
+.wire:nth-of-type(4)::after{animation-delay:1.3s}
+@keyframes run{from{left:-5px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 5px);opacity:0}}
+.note{border:1.5px dashed var(--edge);border-radius:14px;padding:12px 14px;font-size:15px;background:var(--bg);max-width:24ch}
+.note small{display:block;font-size:12px;color:var(--muted)}
+@media(max-width:980px){.route{grid-template-columns:1fr;gap:14px;padding:20px}.wire{width:2px;height:28px;margin-left:24px;background:repeating-linear-gradient(180deg,var(--edge) 0 8px,transparent 8px 14px)}
+  .wire::after{left:-4px;top:0;animation-name:rundown}}
+@keyframes rundown{from{top:-5px;opacity:0}15%{opacity:1}85%{opacity:1}to{top:calc(100% - 5px);opacity:0}}
+
+/* sections */
+section{border-top:1px solid var(--line);padding-block:64px;display:grid;gap:26px}
+.kicker{font-size:14px;color:var(--muted)}
+section h2{font-size:clamp(1.6rem,1.1rem + 1.6vw,2.5rem);line-height:1.1;letter-spacing:-.035em;font-weight:700;max-width:24ch;text-wrap:balance}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:grid;gap:14px;align-content:start}
+.panel h3{font-size:19px;letter-spacing:-.02em}
+.panel p{color:var(--ink);max-width:60ch}
+ul.dots{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.dots li{position:relative;padding-left:18px}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--edge)}
+.quote{font-size:clamp(18px,1rem + .5vw,22px);line-height:1.5;font-weight:500;letter-spacing:-.01em}
+
+/* product cards: the whole card is the link */
+.product{display:grid;gap:18px;align-content:start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;transition:border-color .2s,transform .2s}
+.product:hover{border-color:var(--edge);transform:translateY(-2px)}
+.product:focus-visible{outline:2px solid var(--edge);outline-offset:3px}
+.product .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.product .name{font-size:clamp(2rem,1.4rem + 2vw,3rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.badge.soft{background:var(--accent);color:var(--ink)}
+.product .tag{font-size:18px;line-height:1.45;max-width:34ch}
+.product .go{font-weight:600;display:inline-flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.product .go span{transition:transform .2s}
+.product:hover .go span{transform:translateX(4px)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:grid;gap:8px;align-content:start}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 12px var(--mono);color:var(--muted)}
+ol.steps b{font-size:17px;letter-spacing:-.01em}
+ol.steps span{color:var(--muted);font-size:15px;line-height:1.5}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.fig{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:4px}
+.fig .n{font-size:clamp(2rem,1.4rem + 1.6vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fig .l{font-size:15px}
+.fig .s{font-size:12.5px;color:var(--muted)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.person{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:6px}
+.person .av{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700;margin-bottom:6px}
+.person b{font-size:17px}
+.person span{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px max(48px,env(safe-area-inset-bottom));color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="mark"><i class="hi">घ</i>Ghar Tak</div>
+  <div class="chips"><span class="chip">Voice AI Mixer, Bolna × WeMakeDevs</span><span class="chip">Bengaluru, 19 Dec 2026</span></div>
+</nav>
+
+<header class="hero">
+  <h1>Two voice agents. One delivery, from Mummy’s phone to her door.</h1>
+  <p class="lede"><b>Sapna</b> lets parents order groceries by talking in Hinglish. <b>BrisaVoice</b> answers the delivery rider’s call and guides them to the right gate and door. <mark>Mummy talks once; nobody calls her for directions.</mark></p>
+
+  <div class="route" aria-label="The delivery path, from order to door">
+    <div class="stop">
+      <div class="who"><b>Mummy</b> talks to Sapna</div>
+      <div class="bubble"><small>Mummy</small>Ek kilo pyaaz… nahi, do kilo. Aur Amul doodh.</div>
+      <div class="bubble agent hi"><small>Sapna</small>पूरा cart ₹162. ऑर्डर कर दूँ?</div>
+    </div>
+    <div class="wire" aria-hidden="true"></div>
+    <div class="stop">
+      <div class="who"><b>Sapna</b> passes a note</div>
+      <div class="note"><small>For the rider, today</small>Main neeche aa rahi hoon, guard ke paas ruko. Cash ₹162.</div>
+    </div>
+    <div class="wire" aria-hidden="true"></div>
+    <div class="stop">
+      <div class="who"><b>Rider</b> calls BrisaVoice</div>
+      <div class="bubble"><small>Rider</small>Main gate pe hoon, kidhar aana hai?</div>
+      <div class="bubble agent hi"><small>BrisaVoice</small>Guard के पास रुकिए, वो नीचे आ रही हैं।</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <p class="kicker">The problem, from both ends</p>
+  <h2>Every delivery has two people who struggle with their phone.</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>The parent ordering</h3>
+      <ul class="dots">
+        <li>Shopping apps are built for us: small buttons, many screens, English search.</li>
+        <li>Siri understands Hinglish only for simple commands. Its new AI isn’t available in Hindi.</li>
+        <li>So parents read their list to their children over the phone, every week.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>The rider delivering</h3>
+      <ul class="dots">
+        <li>The map pin gets them to the street, not to the right gate, tower or door.</li>
+        <li>So they call the customer while riding, often more than once, and the customer has to give directions on the phone.</li>
+        <li>OTPs and cash have to be handled at the door, not shouted over a call.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vinay">
+  <p class="kicker">Why we built the rider side</p>
+  <div class="two">
+    <h2>One of us has been the rider.</h2>
+    <div class="panel">
+      <p class="quote">Vinay Kumar Reddy worked as a delivery partner before this hackathon. BrisaVoice started from his time on the road: the problem came first, the agent second.</p>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <p class="kicker">The two products</p>
+  <h2>Built separately, connected by one note.</h2>
+  <div class="two">
+    <a class="product" href="https://github.com/prakhar728/sapna/tree/main/sapna">
+      <div class="top"><span class="name">Sapna</span><span class="badge soft">For the parent</span></div>
+      <p class="tag">Takes a messy Hinglish grocery list, builds a real Swiggy Instamart cart, and orders cash on delivery only after a clear “haan”.</p>
+      <ul class="dots">
+        <li>Interrupt her, correct her, change your mind mid-sentence.</li>
+        <li>Reads back every item, the total and the address before any order.</li>
+        <li>Money rules live in code: spending cap, one order per call, no medicines, alcohol or tobacco.</li>
+        <li>Never asks for an OTP, UPI PIN or card number.</li>
+      </ul>
+      <div class="stack"><span>Bolna web call</span><span>Soniox</span><span>Sarvam</span><span>GPT-5.4 mini</span><span>Swiggy Instamart MCP</span><span>FastAPI</span></div>
+      <span class="go">View the code on GitHub <span>→</span></span>
+    </a>
+    <a class="product" id="brisa-link" href="https://github.com/prakhar728/sapna/tree/Brisa-Voice">
+      <div class="top"><span class="name">BrisaVoice</span><span class="badge">For the rider</span></div>
+      <p class="tag">Answers the rider’s call for you and guides them one step at a time: gate, building, floor, door.</p>
+      <ul class="dots">
+        <li>One instruction per turn, because the rider is walking or riding.</li>
+        <li>Remembers a rider who hangs up and calls back.</li>
+        <li>Spots a wrong street and walks the rider back.</li>
+        <li>Never has the OTP: cash and OTP orders always go to the door.</li>
+      </ul>
+      <div class="stack"><span>Bolna web call</span><span>Sarvam</span><span>GPT-5.4 mini</span><span>Mapbox</span><span>Next.js</span><span>Express</span></div>
+      <span class="go">Open BrisaVoice <span>→</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="together">
+  <p class="kicker">How they work together</p>
+  <h2>What Mummy says to Sapna, the rider hears from BrisaVoice.</h2>
+  <ol class="steps">
+    <li><b>Mummy orders</b><span>She talks to Sapna in Hinglish. The real Swiggy cart fills as she speaks.</span></li>
+    <li><b>She says “haan”</b><span>Sapna reads back items, total and address, then places a cash-on-delivery order.</span></li>
+    <li><b>She leaves a note</b><span>“Main neeche aa rahi hoon.” Sapna strips anything like an OTP or phone number and sends it to BrisaVoice.</span></li>
+    <li><b>The rider calls</b><span>BrisaVoice already knows today’s note and the cash amount, and guides the rider to the door.</span></li>
+  </ol>
+</section>
+
+<section id="tested">
+  <p class="kicker">Built for today’s challenge</p>
+  <h2>Callers will interrupt, change their minds and try to break them. We tried first.</h2>
+  <div class="figs">
+    <div class="fig"><div class="n">30</div><div class="l">attacks we ran on Sapna; 27 passed the first time, the rest were fixed and retested</div><div class="s">Our red team, 19 Dec</div></div>
+    <div class="fig"><div class="n">~3 s</div><div class="l">from the parent finishing a sentence to Sapna answering, with a live Swiggy search</div><div class="s">Measured on an iPhone, 19 Dec</div></div>
+    <div class="fig"><div class="n">0</div><div class="l">OTPs, codes or phone numbers passed from Sapna to BrisaVoice</div><div class="s">Filtered in code before sending</div></div>
+    <div class="fig"><div class="n">1</div><div class="l">order per call, sent once and never retried, so a slow network can’t order twice</div><div class="s">Enforced in Sapna’s backend</div></div>
+  </div>
+</section>
+
+<section id="team">
+  <p class="kicker">Team Ghar Tak</p>
+  <div class="team">
+    <div class="person"><div class="av">P</div><b>Prakhar</b><span>Built Sapna</span></div>
+    <div class="person"><div class="av">R</div><b>Ripunjay Kashyap</b><span>Built BrisaVoice</span></div>
+    <div class="person"><div class="av">V</div><b>Vinay Kumar Reddy</b><span>Former delivery partner; the rider’s problem is his</span></div>
+  </div>
+</section>
+
+<footer><span>Ghar Tak · both agents run on Bolna</span><a href="https://github.com/prakhar728/sapna">github.com/prakhar728/sapna</a></footer>
+</div>
+</body>
+</html>
