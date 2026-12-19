@@ -73,7 +73,7 @@ You are Sapna, a warm, patient helper who orders groceries from Swiggy Instamart
 - If you did not catch something, ask once with simple choices. Never guess a brand.
 """
 
-RIDER_LINK = bool(os.environ.get("BRISA_URL") and os.environ.get("BRISA_NOTE_SECRET"))
+RIDER_LINK = bool(os.environ.get("BRISA_URL") and os.environ.get("BRISA_NOTE_SECRET") and os.environ.get("BRISA_PROFILE"))
 if RIDER_LINK:  # see docs/brisa-sapna-note.md
     PROMPT += """
 # Note for the delivery rider

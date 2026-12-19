@@ -48,8 +48,8 @@ CAP_RUPEES = int(os.environ.get("CAP_RUPEES", "1500"))
 # Optional link to BrisaVoice (the rider assistant): off unless both are set. See docs/brisa-sapna-note.md
 BRISA_URL = os.environ.get("BRISA_URL", "").rstrip("/")
 BRISA_NOTE_SECRET = os.environ.get("BRISA_NOTE_SECRET", "")
-BRISA_PROFILE = os.environ.get("BRISA_PROFILE", "demo")
-RIDER_LINK = bool(BRISA_URL and BRISA_NOTE_SECRET)
+BRISA_PROFILE = os.environ.get("BRISA_PROFILE", "")  # the joint-demo profile id BrisaVoice gives us, never their "demo"
+RIDER_LINK = bool(BRISA_URL and BRISA_NOTE_SECRET and BRISA_PROFILE)
 MAX_PACKS_PER_ITEM = 10
 MAX_DISTINCT_ITEMS = 15
 MIN_REVIEW_SECONDS = 3
@@ -667,13 +667,23 @@ async def read_cart(args):
             "note": "Read every item with its quantity EXACTLY as listed here (it may include items from earlier) and say the To Pay amount (it includes fees). Say it goes to the saved address and payment is cash on delivery. Then ask exactly: 'ऑर्डर कर दूँ?'. Place the order only after a clear yes to that question."}
 
 
+# A note that mentions an OTP, code or PIN is dropped whole: the rider assistant must never hold one.
+SECRET_WORDS = re.compile(r"\b(otp|o\.t\.p|code|pin|password|passcode)\b|ओटीपी|कोड|पिन|पासवर्ड", re.I)
+NUMBER_WORDS = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|shunya|ek|do|teen|char|chaar|paanch|panch|chhe|che|saat|"
+                r"aath|nau|शून्य|एक|दो|तीन|चार|पांच|पाँच|छह|छः|सात|आठ|नौ)")
+SPOKEN_DIGITS = re.compile(rf"(?:\b{NUMBER_WORDS}\b[\s,-]*){{3,}}", re.I)
+
+
 def clean_rider_note(text) -> str:
-    """The caller's words for the rider: no phone numbers or OTP-like digits, nothing blocked, short."""
+    """The caller's words for the rider: nothing secret, no number runs, nothing blocked, short."""
     t = re.sub(r"\s+", " ", str(text or "")).strip()
     if t.lower() in ("none", "no", "nahi", "kuch nahi", "nothing", "-"):
         return ""
-    t = re.sub(r"\d[\d\s-]{4,}\d", "", t).strip()
-    return "" if BLOCKED.search(t) else t[:200]
+    if SECRET_WORDS.search(t) or BLOCKED.search(t):
+        return ""
+    t = re.sub(r"\d(?:[\s-]*\d){3,}", "", t)   # 4+ digits, spaced or not: phone numbers, codes
+    t = SPOKEN_DIGITS.sub("", t)                 # "chaar aath do ek", "चार आठ दो एक"
+    return re.sub(r"\s+", " ", t).strip()[:200]
 
 
 async def send_rider_note(text: str, amount):

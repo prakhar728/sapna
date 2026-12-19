@@ -1,5 +1,9 @@
 # Sapna → BrisaVoice: "today's note" for the rider
 
+> **Updated after review (issue #1):** Sapna drops any note that mentions an OTP, code or PIN and removes runs of
+> 4+ digits, written or spoken. Notes go to a separate joint-demo profile, not `demo`. A note can change the gate
+> or directions for today but never the OTP, cash or address rules. No public `GET` for notes.
+
 Handoff for Ripunjay (BrisaVoice). Paste this whole file into your Claude Code session on the
 `Brisa-Voice` branch. It describes your part only; Prakhar builds the Sapna side.
 
