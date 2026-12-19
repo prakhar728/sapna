@@ -422,9 +422,11 @@ async def admin(action: str, request: Request, m: str = ""):
             ok, msg = await apply_cart([])
         S.event("Cart cleared")
         return {"ok": ok, "message": msg}
-    if action == "reset":
+    if action == "reset":  # fresh screens for the next caller; never waits on Swiggy
         S.reset()
-        await refresh_cart()
+        S.last_order = None
+        LIVE.update(lines=[], call="idle", updated=time.time())
+        asyncio.create_task(safe_refresh())
         return {"ok": True}
     return JSONResponse({"message": "unknown"}, status_code=400)
 

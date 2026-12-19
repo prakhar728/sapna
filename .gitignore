@@ -1,9 +1,9 @@
-# secrets and logins
+# secrets and logins (any folder)
 .env
 .env.*
+!.env.example
 .swiggy/
 # runtime data (call logs can contain what callers said)
-backend/tool_calls.log
 *.log
 # local backups and caches
 *.bak
@@ -11,6 +11,5 @@ __pycache__/
 .DS_Store
 node_modules/
 # third-party docs copied locally (large)
-docs/llms-full.txt
-docs/llms.txt
-!.env.example
+sapna/docs/llms-full.txt
+sapna/docs/llms.txt
