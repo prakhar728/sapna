@@ -10,13 +10,12 @@ export default function Hero() {
         <p className="inline-flex items-center gap-2 text-sm font-medium">
           <AudioLines size={20} className="text-blue"/> Bolna × WeMakeDevs Voice AI Mixer
         </p>
-        <h1>Two voice agents. <strong>One delivery.</strong></h1>
+        <h1>Say the list. <strong>The cart fills up.</strong></h1>
         <p className="intro">
-          Mummy orders groceries in Hinglish with Sapna. BrisaVoice passes her note to the rider and guides them to her door.
+          Mummy orders groceries in Hinglish with Sapna, a voice agent that builds a real Swiggy Instamart cart.
         </p>
         <div className="flex justify-center gap-3">
           <a href={LINKS.sapna} className="cta primary">Meet Sapna <ArrowUpRight size={18}/></a>
-          <a href={LINKS.brisa} className="cta">Meet BrisaVoice <ArrowUpRight size={18}/></a>
         </div>
       </div>
       <Scene><Street/><div className="ride"><Rider/></div></Scene>

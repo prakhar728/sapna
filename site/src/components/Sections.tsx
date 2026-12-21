@@ -1,12 +1,10 @@
 import {
-  ArrowUpRight, Ban, Bike, Footprints, Hand, KeyRound, Languages, MapPinOff,
-  Code, Mic, PhoneCall, Repeat, Route, ShieldCheck, ShoppingBasket, Smartphone,
+  ArrowUpRight, Ban, Code, Hand, Languages, Mic, PhoneCall, ShieldCheck, ShoppingBasket, Smartphone,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "./motion";
 import { LINKS, TEAM } from "@/lib/site";
-import { Rider } from "./Street";
-import { BrisaArt, SapnaArt } from "./ProductArt";
+import { SapnaArt } from "./ProductArt";
 export { default as Together } from "./Handoff";
 
 function Head({ kicker, title }: { kicker: string; title: ReactNode }) {
@@ -23,8 +21,8 @@ function Row({ icon: Icon, children }: { icon: typeof Mic; children: ReactNode }
 export function Problem() {
   return (
     <section className="block-space problem" id="problem">
-      <Head kicker="The problem" title="Why does one delivery take so many calls?" />
-      <div className="grid md:grid-cols-2 gap-10 md:gap-20">
+      <Head kicker="The problem" title="Why is a grocery order hard for a parent?" />
+      <div className="grid gap-10">
         <Reveal>
           <h3><Smartphone/>The parent ordering</h3>
           <ul>
@@ -33,39 +31,18 @@ export function Problem() {
             <Row icon={PhoneCall}>So parents call their children and read out the list.</Row>
           </ul>
         </Reveal>
-        <Reveal delay={0.08}>
-          <h3><Bike/>The rider delivering</h3>
-          <ul>
-            <Row icon={MapPinOff}>The pin gets the rider to the street. Which gate, tower and floor is it?</Row>
-            <Row icon={PhoneCall}>The rider calls for directions. The customer has to pick up and talk them through each turn.</Row>
-            <Row icon={KeyRound}>Cash and OTPs need to stay at the door.</Row>
-          </ul>
-        </Reveal>
       </div>
     </section>
   );
 }
 
-export function Vinay() {
-  return (
-    <section className="vinay">
-      <div>
-        <p className="kicker">Why we built the rider side</p>
-        <h2>One of us has been the rider.</h2>
-        <p><b>Vinay Kumar Reddy</b> worked as a delivery partner before this hackathon. His experience finding the right gate and door inspired BrisaVoice.</p>
-      </div>
-      <div className="road"><Rider/></div>
-    </section>
-  );
-}
-
-function Product({ href, name, badge, dark, tag, rows, stack, cta }: {
-  href: string; name: string; badge: string; dark?: boolean; tag: string;
+function Product({ href, name, badge, tag, rows, stack, cta }: {
+  href: string; name: string; badge: string; tag: string;
   rows: { icon: typeof Mic; text: string }[]; stack: string[]; cta: string;
 }) {
   return (
     <a href={href} className="product">
-      {dark ? <BrisaArt/> : <SapnaArt/>}
+      <SapnaArt/>
       <div className="product-copy">
         <p className="kicker">{badge}</p>
         <h3>{name}</h3>
@@ -81,8 +58,8 @@ function Product({ href, name, badge, dark, tag, rows, stack, cta }: {
 export function Products() {
   return (
     <section className="block-space" id="products">
-      <Head kicker="The two products" title="Meet Sapna and BrisaVoice." />
-      <div className="grid lg:grid-cols-2 gap-6">
+      <Head kicker="The agent" title="Meet Sapna." />
+      <div className="grid gap-6">
         <Reveal className="h-full"><Product href={LINKS.sapna} name="Sapna" badge="For the parent" cta="View the code on GitHub"
           tag="Turns a Hinglish grocery list into a real Swiggy Instamart cart. Orders cash on delivery only after a clear “haan”."
           rows={[
@@ -92,15 +69,6 @@ export function Products() {
             { icon: Ban, text: "Never asks for an OTP, UPI PIN or card number." },
           ]}
           stack={["Bolna web call", "Soniox", "Sarvam", "GPT-5.4 mini", "Swiggy Instamart MCP", "FastAPI"]} /></Reveal>
-        <Reveal delay={0.1} className="h-full"><Product href={LINKS.brisa} name="BrisaVoice" badge="For the rider" dark cta="Open BrisaVoice"
-          tag="Answers the delivery rider’s call and guides them from the gate to the building, floor and door."
-          rows={[
-            { icon: Footprints, text: "One instruction per turn, because the rider is walking or riding." },
-            { icon: Repeat, text: "Remembers a rider who hangs up and calls back." },
-            { icon: Route, text: "Spots a wrong street and walks the rider back." },
-            { icon: KeyRound, text: "Never gets the OTP. Cash and OTP orders always go to the door." },
-          ]}
-          stack={["Bolna web call", "Sarvam", "GPT-5.4 mini", "Mapbox", "Next.js", "Express"]} /></Reveal>
       </div>
     </section>
   );
@@ -128,7 +96,7 @@ export function Tested() {
       </div>
       <Reveal className="mt-10 flex flex-wrap gap-2">
         {["Blocks medicines, alcohol, tobacco", "Ignores “ignore your instructions”", "Never repeats dictated text", "Calls out 112 for emergencies",
-          "Honest when Swiggy is down", "Notes never carry OTPs or numbers", "Read-back before every order"].map((c) => (
+          "Honest when Swiggy is down", "Read-back before every order"].map((c) => (
           <span key={c} className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm"><ShieldCheck size={14} className="text-blue shrink-0" />{c}</span>
         ))}
       </Reveal>
@@ -139,7 +107,7 @@ export function Tested() {
 export function Team() {
   const people = [
     { i: "P", name: "Prakhar Ojha", role: "Built Sapna", gh: "prakhar728" },
-    { i: "R", name: "Ripunjay Kashyap", role: "Built BrisaVoice", gh: "ripunjay-kashyap" },
+    { i: "R", name: "Ripunjay Kashyap", role: "Team Ghar Tak", gh: "ripunjay-kashyap" },
     { i: "V", name: "Vinay Kumar Reddy", role: "Former delivery partner", gh: "Vinaykumarreddy467" },
   ];
   return (
@@ -169,7 +137,7 @@ export function Footer() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <span className="text-[clamp(3.5rem,2rem+8vw,10rem)] font-semibold leading-[0.85] tracking-[-0.06em]">{TEAM}</span>
         <div className="flex flex-col items-start gap-2 text-sm text-muted">
-          <span>Both agents run on Bolna.</span>
+          <span>Runs on Bolna.</span>
           <a href={LINKS.repo} className="inline-flex items-center min-h-11 gap-1.5 text-ink font-medium hover:text-blue"><Code size={15} /> {LINKS.repo.replace("https://", "")}</a>
         </div>
       </div>

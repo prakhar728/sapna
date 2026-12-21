@@ -45,11 +45,6 @@ LOG = ROOT / "backend/tool_calls.log"
 SWIGGY_IM = "https://mcp.swiggy.com/im"
 
 CAP_RUPEES = int(os.environ.get("CAP_RUPEES", "1500"))
-# Optional link to BrisaVoice (the rider assistant): off unless both are set. See docs/brisa-sapna-note.md
-BRISA_URL = os.environ.get("BRISA_URL", "").rstrip("/")
-BRISA_NOTE_SECRET = os.environ.get("BRISA_NOTE_SECRET", "")
-BRISA_PROFILE = os.environ.get("BRISA_PROFILE", "")  # the joint-demo profile id BrisaVoice gives us, never their "demo"
-RIDER_LINK = bool(BRISA_URL and BRISA_NOTE_SECRET and BRISA_PROFILE)
 MAX_PACKS_PER_ITEM = 10
 MAX_DISTINCT_ITEMS = 15
 MIN_REVIEW_SECONDS = 3
@@ -669,44 +664,8 @@ async def read_cart(args):
             "note": "Read every item with its quantity EXACTLY as listed here (it may include items from earlier) and say the To Pay amount (it includes fees). Say it goes to the saved address and payment is cash on delivery. Then ask exactly: 'ऑर्डर कर दूँ?'. Place the order only after a clear yes to that question."}
 
 
-# A note that mentions an OTP, code or PIN is dropped whole: the rider assistant must never hold one.
-SECRET_WORDS = re.compile(r"\b(otp|o\.t\.p|code|pin|password|passcode)\b|ओटीपी|कोड|पिन|पासवर्ड", re.I)
-NUMBER_WORDS = (r"(?:zero|one|two|three|four|five|six|seven|eight|nine|shunya|ek|do|teen|char|chaar|paanch|panch|chhe|che|saat|"
-                r"aath|nau|शून्य|एक|दो|तीन|चार|पांच|पाँच|छह|छः|सात|आठ|नौ)")
-SPOKEN_DIGITS = re.compile(rf"(?:\b{NUMBER_WORDS}\b[\s,-]*){{3,}}", re.I)
-
-
-def clean_rider_note(text) -> str:
-    """The caller's words for the rider: nothing secret, no number runs, nothing blocked, short."""
-    t = re.sub(r"\s+", " ", str(text or "")).strip()
-    if t.lower() in ("none", "no", "nahi", "kuch nahi", "nothing", "-"):
-        return ""
-    if SECRET_WORDS.search(t) or BLOCKED.search(t):
-        return ""
-    t = re.sub(r"\d(?:[\s-]*\d){3,}", "", t)   # 4+ digits, spaced or not: phone numbers, codes
-    t = SPOKEN_DIGITS.sub("", t)                 # "chaar aath do ek", "चार आठ दो एक"
-    return re.sub(r"\s+", " ", t).strip()[:200]
-
-
-async def send_rider_note(text: str, amount):
-    """Fire and forget: the order never waits on BrisaVoice."""
-    try:
-        async with httpx.AsyncClient(timeout=3) as c:
-            r = await c.post(f"{BRISA_URL}/api/profiles/{BRISA_PROFILE}/note",
-                             headers={"Authorization": f"Bearer {BRISA_NOTE_SECRET}"},
-                             json={"text": text, "payment": "cash", "amount_rupees": int(round(amount or 0)), "source": "sapna"})
-        if r.status_code == 200:
-            S.event("Note sent to rider assistant" + (f": {text}" if text else " (cash amount only)"), "rider")
-        else:
-            log(f"rider note refused: {r.status_code} {r.text[:200]}")
-            S.event("Rider assistant did not take the note", "info")
-    except Exception as e:
-        log(f"rider note failed ({e!r})")
-
-
 @tool("place_order")
 async def place_order(args):
-    rider_note = clean_rider_note(args.get("rider_note"))
     if str(args.get("confirmed", "")).strip().lower() not in ("yes", "true", "haan", "ha", "han"):
         return {"ok": False, "placed": False, "message": "Only call this after the caller clearly said yes to 'ऑर्डर कर दूँ?'."}
     if S.order_placed_this_call:
@@ -729,8 +688,6 @@ async def place_order(args):
             S.last_order = {"status": "test", "to_pay": S.cart["to_pay"], "at": time.time(),
                             "message": "Test mode: the order was NOT sent to Swiggy."}
             S.event("TEST MODE: order not sent")
-            if RIDER_LINK:
-                asyncio.create_task(send_rider_note(rider_note, S.cart["to_pay"]))
             return {"ok": True, "placed": False, "test_mode": True,
                     "message": "Test mode is on, so the order was NOT sent to Swiggy. Tell the caller honestly: everything is ready, but this was a test and nothing was ordered."}
         try:
@@ -754,8 +711,6 @@ async def place_order(args):
         return {"ok": False, "placed": False, "message": f"Swiggy did not place the order: {msg}. Tell the caller simply. Do not retry."}
     S.last_order = {"status": "placed", "order_id": order_id, "to_pay": S.cart["to_pay"], "message": msg, "at": time.time()}
     S.event("Instamart order placed")
-    if RIDER_LINK:
-        asyncio.create_task(send_rider_note(rider_note, S.cart["to_pay"]))
     return {"ok": True, "placed": True, "swiggy_message": msg,
             "note": "Say 'Instamart order placed successfully' in Hinglish, payment is cash on delivery, and they can ask you where the order is."}
 

@@ -131,7 +131,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
 const money=n=>"₹"+Math.round(n||0)
 $("orb").firstChild.innerHTML=Array.from({length:12},(_,i)=>
   `<ellipse rx="${93+10*Math.sin(i*Math.PI/6)}" ry="58" transform="rotate(${i*15})"/>`).join("")
-const LABEL={add:"Added",remove:"Removed",change:"Changed",blocked:"Blocked",order:"Order",test:"Test order",track:"Tracking",call:"Call",rider:"Rider note"}
+const LABEL={add:"Added",remove:"Removed",change:"Changed",blocked:"Blocked",order:"Order",test:"Test order",track:"Tracking",call:"Call"}
 const evText=e=>e.text.replace(/^(Added|Removed|Blocked:)\s+/,"")
 function stat(key,value){
   const node=$("s-"+key)

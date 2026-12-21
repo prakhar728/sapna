@@ -1,25 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { Bike, DoorOpen, Pause, Phone, Play, StickyNote } from "lucide-react";
+import { Check, DoorOpen, Pause, Pencil, Phone, Play } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EASE, Waveform } from "./motion";
 
 const STAGES = [
   { icon: Phone, label: "Order", lines: [
-    ["Mummy", "Ek kilo pyaaz… nahi, do kilo. Aur Amul doodh."],
-    ["Sapna", "दो किलो प्याज़ और Amul doodh डाल दिया। पूरा ₹162, ऑर्डर कर दूँ?"],
+    ["Mummy", "Ek kilo pyaaz aur Amul doodh."],
+    ["Sapna", "Amul Gold aadha litre 36 रुपये, या ek litre 69 रुपये?"],
   ]},
-  { icon: StickyNote, label: "Note", lines: [
-    ["Mummy", "Haan. Delivery wale ko bolna main neeche aa rahi hoon."],
-    ["Sapna → BrisaVoice", "Main neeche aa rahi hoon, guard ke paas ruko · Cash ₹162"],
+  { icon: Pencil, label: "Change", lines: [
+    ["Mummy", "Aadha litre. Aur pyaaz… nahi, do kilo kar do."],
+    ["Sapna", "ठीक है, pyaaz दो किलो कर दिया। और कुछ?"],
   ]},
-  { icon: Bike, label: "Rider", lines: [
-    ["Rider", "Main gate pe hoon, kidhar aana hai?"],
-    ["BrisaVoice", "Guard के पास रुकिए, वो नीचे आ रही हैं। ₹162 cash लेना है।"],
+  { icon: Check, label: "Confirm", lines: [
+    ["Sapna", "Pyaaz do kilo, Amul Gold aadha litre। पूरा ₹162, cash on delivery। ऑर्डर कर दूँ?"],
+    ["Mummy", "Haan."],
   ]},
   { icon: DoorOpen, label: "Door", lines: [
-    ["At the door", "Delivered. Mummy never had to give directions."],
+    ["At the door", "Delivered. Mummy never opened the app."],
   ]},
 ];
 
@@ -38,7 +38,7 @@ export default function Scene({ children }: { children: ReactNode }) {
   }, [stage, running, visible]);
 
   return (
-    <div ref={ref} className="scene" role="group" aria-label="Example delivery conversation" data-stage={stage} data-running={running && visible}>
+    <div ref={ref} className="scene" role="group" aria-label="Example order conversation" data-stage={stage} data-running={running && visible}>
       <div className="panorama">
         {children}
         <div className="dialogue" aria-live={running ? "off" : "polite"}>
@@ -49,9 +49,9 @@ export default function Scene({ children }: { children: ReactNode }) {
               exit={{ opacity: 0, y: reduced ? 0 : -5 }}
               transition={{ duration: reduced ? 0 : .2, ease: EASE }}>
               {STAGES[stage].lines.map(([who, text], index) => (
-                <div className={`speech ${index ? "reply" : ""} ${stage === 1 && index ? "note" : ""}`} key={who}>
+                <div className={`speech ${index ? "reply" : ""}`} key={who}>
                   <div className="flex items-center gap-2 mb-1.5 text-[13px] font-semibold">
-                    {stage === 1 && index ? <StickyNote size={15}/> : <Waveform/>}{who}
+                    <Waveform/>{who}
                   </div>
                   {text}
                 </div>
@@ -62,7 +62,7 @@ export default function Scene({ children }: { children: ReactNode }) {
       </div>
       <div className="player">
         <button className="play" onClick={() => setPlaying(!running)}
-          aria-label={running ? "Pause delivery story" : "Play delivery story"}>
+          aria-label={running ? "Pause order story" : "Play order story"}>
           {running ? <Pause size={15} fill="currentColor"/> : <Play size={15} fill="currentColor"/>}
         </button>
         {STAGES.map(({icon:Icon,label},i) => (

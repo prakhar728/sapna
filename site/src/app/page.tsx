@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
-import { Footer, Problem, Products, Team, Tested, Together, Vinay } from "@/components/Sections";
+import { Footer, Problem, Products, Team, Tested, Together } from "@/components/Sections";
 
 export default function Page() {
   return (
@@ -12,7 +12,6 @@ export default function Page() {
         <Marquee />
         <div className="wrap">
           <Problem />
-          <Vinay />
           <Products />
           <Together />
           <Tested />

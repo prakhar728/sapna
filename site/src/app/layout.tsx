@@ -8,9 +8,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: `${TEAM} | Voice agents for both ends of a delivery`,
+  title: `${TEAM} | Hinglish voice ordering on Swiggy Instamart`,
   description:
-    "Sapna lets parents order groceries by talking in Hinglish. BrisaVoice guides the delivery rider to the right gate and door. Built on Bolna.",
+    "Sapna lets parents order groceries by talking in Hinglish. A Bolna voice agent on Swiggy's Instamart MCP.",
 };
 
 export const viewport: Viewport = {

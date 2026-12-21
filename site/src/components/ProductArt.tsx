@@ -1,4 +1,4 @@
-import { MapPin, Mic, PhoneCall } from "lucide-react";
+import { Mic } from "lucide-react";
 
 export function SapnaArt() {
   return <div className="demo-art sapna-art" aria-hidden>
@@ -12,20 +12,5 @@ export function SapnaArt() {
       </svg>
       <span lang="hi">बोलिए, मैं सुन रही हूँ</span>
     </div>
-  </div>;
-}
-
-export function BrisaArt() {
-  return <div className="demo-art brisa-art" aria-hidden>
-    <svg className="map" viewBox="0 0 560 240" preserveAspectRatio="none" fill="none">
-      <g transform="rotate(-12 280 130)" stroke="var(--paper)" strokeWidth="9">
-        {Array.from({length:6},(_,i)=><path key={i} d={`M-80 ${i*70-40}h720`}/>)}
-        {Array.from({length:9},(_,i)=><path key={i} d={`M${i*85-50} -90v450`}/>)}
-
-      </g>
-      <path d="M150 250L122 134L442 67" stroke="var(--blue)" strokeWidth="5" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-    </svg>
-    <MapPin className="map-pin" fill="var(--blue)" stroke="var(--paper)" size={46}/>
-    <div className="call-label"><PhoneCall size={20}/><div>BrisaVoice<div className="text-sm font-normal text-muted">Rider calling</div></div></div>
   </div>;
 }

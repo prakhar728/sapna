@@ -150,7 +150,7 @@ button.on .mic,button:not(.on) .end{display:none}
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
 const money=n=>n==null?"":"₹"+Math.round(n)
-const LABEL={add:"Added",remove:"Removed",change:"Changed",blocked:"Blocked",order:"Order",test:"Test order",track:"Tracking",call:"Call",rider:"Rider note"}
+const LABEL={add:"Added",remove:"Removed",change:"Changed",blocked:"Blocked",order:"Order",test:"Test order",track:"Tracking",call:"Call"}
 const evText=e=>e.text.replace(/^(Added|Removed|Blocked:)\s+/,"")
 const agent=new URLSearchParams(location.search).get("agent")||"didi"
 const orb=$("orb")

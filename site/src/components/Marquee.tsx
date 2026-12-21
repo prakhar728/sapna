@@ -1,6 +1,6 @@
 const PHRASES = [
-  "do kilo pyaaz… nahi, ek kilo", "गेट किधर है?", "Amul Gold, aadha litre", "OTP door पे मिलेगा", "haan, order kar do",
-  "guard ke paas ruko", "aur ek Maggi bhi", "दूसरी building, पीछे वाली", "beer daal do → no", "main neeche aa rahi hoon",
+  "do kilo pyaaz… nahi, ek kilo", "और कुछ?", "Amul Gold, aadha litre", "ऑर्डर कर दूँ?", "haan, order kar do",
+  "hamesha wala saaman", "aur ek Maggi bhi", "tamatar hata do", "beer daal do → no", "Aashirvaad atta, paanch kilo",
 ];
 
 export default function Marquee() {

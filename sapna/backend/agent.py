@@ -73,13 +73,6 @@ You are Sapna, a warm, patient helper who orders groceries from Swiggy Instamart
 - If you did not catch something, ask once with simple choices. Never guess a brand.
 """
 
-RIDER_LINK = bool(os.environ.get("BRISA_URL") and os.environ.get("BRISA_NOTE_SECRET") and os.environ.get("BRISA_PROFILE"))
-if RIDER_LINK:  # see docs/brisa-sapna-note.md
-    PROMPT += """
-# Note for the delivery rider
-After the caller says yes to "ऑर्डर कर दूँ?", ask once: "Delivery वाले के लिए कुछ बताना है? जैसे gate या landmark?" Then call place_order with confirmed "yes" and rider_note set to their words, shortened (e.g. "gate 1 band hai, gate 2 se aana"), or "none" if they have nothing. If they add a grocery item instead, handle it and read the cart again. Never ask for phone numbers, OTPs or addresses. After the order, you may say: "Delivery वाले को रास्ता मेरी साथी assistant बता देगी।"
-"""
-
 HANGUP_PROMPT = """End the call only if one of these is true and the caller's last message does not add, change or ask anything:
 1. place_order already returned a result (placed or test mode), the assistant told the caller, and the caller acknowledged or said goodbye.
 2. The caller clearly said they want to stop or end the call, or said goodbye.
@@ -113,9 +106,8 @@ TOOLS = [
     custom("read_cart", "Read the real cart from Swiggy with the To Pay total including fees, the delivery address and payment method. Call before asking to place the order.",
            {"purpose": S("Why: 'readback' or 'total'")}, ["purpose"], "एक सेकंड, बिल देखती हूँ।"),
     custom("place_order", "Place the order with cash on delivery. Only after read_cart was read out and the caller said yes to 'ऑर्डर कर दूँ?'.",
-           {"confirmed": S("Must be 'yes': the caller clearly said yes to placing the order"),
-            **({"rider_note": S("The caller's own short words for the delivery rider (gate, landmark, guard), or 'none'")} if RIDER_LINK else {})},
-           ["confirmed"] + (["rider_note"] if RIDER_LINK else []), "ठीक है, ऑर्डर कर रही हूँ।"),
+           {"confirmed": S("Must be 'yes': the caller clearly said yes to placing the order")},
+           ["confirmed"], "ठीक है, ऑर्डर कर रही हूँ।"),
     custom("track_order", "Get the live status and ETA of the caller's current Instamart order.",
            {"order": S("Which order; use 'latest'")}, ["order"], "देखती हूँ, आपका ऑर्डर कहाँ है।"),
     custom("usual_list", "Get the caller's usual grocery list with pack ids and prices.",
