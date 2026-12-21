@@ -150,6 +150,8 @@ button.on .mic,button:not(.on) .end{display:none}
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
 const money=n=>n==null?"":"₹"+Math.round(n)
+const LABEL={add:"Added",remove:"Removed",change:"Changed",blocked:"Blocked",order:"Order",test:"Test order",track:"Tracking",call:"Call",rider:"Rider note"}
+const evText=e=>e.text.replace(/^(Added|Removed|Blocked:)\s+/,"")
 const agent=new URLSearchParams(location.search).get("agent")||"didi"
 const orb=$("orb")
 orb.firstChild.innerHTML=Array.from({length:12},(_,i)=>
@@ -218,7 +220,7 @@ async function poll(){
     `<div class="big">Instamart order placed</div>${money(o.to_pay)} · Cash on delivery${track?" · "+esc(track):""}`:
     o.status==="test"?'<div class="big">Order ready</div>Nothing sent to Swiggy.':
     `<div class="big">Order not placed</div>${esc(o.message)}`
-  $("feed").innerHTML=events.map(e=>`<li><span class="tag ${esc(e.kind)}">${esc(e.kind)}</span><span>${esc(e.text)}</span></li>`).join("")||'<li class="hint">Nothing yet</li>'
+  $("feed").innerHTML=events.map(e=>`<li><span class="tag ${esc(e.kind)}">${esc(LABEL[e.kind]||e.kind)}</span><span>${esc(evText(e))}</span></li>`).join("")||'<li class="hint">Nothing yet</li>'
 }
 setInterval(poll,900)
 poll()
@@ -226,7 +228,7 @@ function onTranscript(){
   const lines=call.getTranscript()
   const last=lines.at(-1)
   const a=[...lines].reverse().find(l=>l.role!=="user")
-  if(a)$("caption").textContent=a.text
+  if(a)$("caption").innerHTML=(a.interrupted?'<span class="cut">interrupted</span> ':"")+esc(a.text)
   $("you").textContent=last?.role==="user"?last.text:""
   if(live&&last?.role==="user"&&last.interim)mode("listening","सुन रही हूँ…")
   $("log").innerHTML=lines.map(l=>`<div class="l${l.interim?" interim":""}"><small>${l.role==="user"?"You":"Sapna"} ${l.interrupted?'<span class="cut">interrupted</span>':""}</small>${esc(l.text)}</div>`).join("")

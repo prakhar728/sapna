@@ -127,7 +127,7 @@ class Swiggy:
                         self.ready.set()
                         failures = 0
                         log(f"swiggy connected ({TOKEN_NAME}), default address {(self.address_id or '?')[:20]}")
-                        while not self.broken.is_set():  # keep-alive ping every 60 s
+                        while not self.broken.is_set():  # keep-alive ping every 4 min
                             try:
                                 await asyncio.wait_for(self.broken.wait(), 240)
                             except asyncio.TimeoutError:
@@ -276,7 +276,7 @@ def load_cart(data: dict):
         "items": items,
         "to_pay": (rupees((bill.get("toPay") or {}).get("value")) or rupees(data.get("cartTotalAmount"))) if items else 0,
         "lines": [{"label": l.get("label"), "value": l.get("value")} for l in bill.get("lineItems") or []] if items else [],
-        "address": " · ".join(x for x in [(ad.get("annotation") or "").title(), ad.get("area")] if x) or S.cart.get("address"),
+        "address": (ad.get("annotation") or "").title() or S.cart.get("address"),  # the tag only ("Home"): never the area
         "latlng": (rupees(ad.get("lat")), rupees(ad.get("lng"))) if ad.get("lat") else S.cart.get("latlng"),
     }
     if S.fingerprint() != before:
